@@ -172,7 +172,7 @@
   .hwcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 26px;cursor:pointer;
           box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .25s,box-shadow .25s;border-top:5px solid;overflow:hidden}
   .hwcard:hover{transform:translateY(-6px);box-shadow:0 16px 38px rgba(79,70,229,.18)}
-  .hwcard.c1{border-top-color:var(--wb)} .hwcard.c2{border-top-color:var(--claude)}
+  .hwcard.c1{border-top-color:var(--wb)} .hwcard.c2{border-top-color:var(--claude)} .hwcard.c3{border-top-color:#a855f7}
   .hwcard .hnum{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--sub)}
   .hwcard .ht{font-size:21px;font-weight:800;margin:8px 0 10px}
   .hwcard .hd{font-size:14px;color:#475569;min-height:42px}
@@ -321,6 +321,12 @@
       <div class="ht">PyTorch XOR 代码解析</div>
       <div class="hd">用 2-2-1 sigmoid 网络分类 XOR，含逐行中文解析、完整代码与运行结果。</div>
       <div class="hgo">查看第二次作业 →</div>
+    </div>
+    <div class="hwcard c3" data-view="hw3">
+      <div class="hnum">HOMEWORK 03</div>
+      <div class="ht">PyTorch AI 美颜程序</div>
+      <div class="hd">调用摄像头拍照，双边滤波磨皮 + 大眼瘦脸，并接入 GFPGAN 真训练模型深度修复。</div>
+      <div class="hgo">查看第三次作业 →</div>
     </div>
   </div>
 </div>
@@ -1611,11 +1617,145 @@ print("预测 =", pred.flatten().tolist())   # -&gt; [0,1,1,0] 全对</pre></div
 .mv-dots b.on{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
 .mv-hint{font-size:11.5px;color:#64748b;margin-top:10px;text-align:center;letter-spacing:.3px}
 @media(max-width:640px){.mv-title{display:none}}
+  /* ===== 第三次作业：AI 美颜 ===== */
+  .hw3wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  .hw3wrap h1{font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.3}
+  .hw3wrap .lead{color:var(--sub);margin:10px 0 0;font-size:15.5px}
+  .hw3wrap h2{font-size:25px;font-weight:800;margin-top:38px;display:flex;align-items:center}
+  .hw3wrap h2 .num{display:inline-block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:11px;color:#fff;
+      background:linear-gradient(135deg,#6366f1,#a855f7);font-size:17px;margin-right:12px;flex:none}
+  .hw3wrap h3{font-size:18px;font-weight:800;margin:26px 0 10px;color:#4f46e5}
+  .hw3wrap p{color:#374151;font-size:15.5px;line-height:1.95;margin:10px 0}
+  .hw3wrap ul,.hw3wrap ol{margin:10px 0 10px 24px;color:#374151;font-size:15.5px;line-height:1.95}
+  .hw3wrap li{margin:7px 0}
+  .hw3wrap code{background:#eef2ff;color:#4338ca;padding:1px 6px;border-radius:6px;font-size:13.5px}
+  .hw3wrap pre{background:#0d1426;color:#e2e8f0;border-radius:12px;padding:16px 18px;overflow:auto;font:12.5px/1.8 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+  .hw3wrap pre .k{color:#c4b5fd}.hw3wrap pre .c{color:#64748b}.hw3wrap pre .s{color:#86efac}.hw3wrap pre .n{color:#fbbf24}
+  .hw3-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:760px){.hw3-grid{grid-template-columns:1fr}}
+  .hw3-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .hw3-card .tag{display:inline-block;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#fff;background:#6366f1;border-radius:7px;padding:4px 10px;margin-bottom:10px}
+  .hw3-card.ai .tag{background:#a855f7}
+  .hw3-card h3{margin:0 0 8px;font-size:19px}
+  .hw3-card p{font-size:14px;line-height:1.8}
+  .hw3-demo{width:100%;border:1px solid var(--line);border-radius:14px;margin-top:16px;box-shadow:0 10px 26px rgba(15,23,42,.08)}
+  .hw3-dl{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .hw3-dl a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;color:#fff;
+      background:linear-gradient(100deg,#6366f1,#a855f7);padding:11px 20px;border-radius:10px;box-shadow:0 8px 20px rgba(99,102,241,.28);transition:.2s}
+  .hw3-dl a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(168,85,247,.4)}
+  .hw3-note{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:14px;color:#78350f;line-height:1.8}
+  .hw3-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  .hw3-table th,.hw3-table td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  .hw3-table th{background:#eef2ff;color:#3730a3;font-weight:800}
 </style>
 
 
 
 
+<div id="hw3" class="view">
+  <div class="backbar"><span class="backbtn">← 返回作业目录</span></div>
+  <div class="hw3wrap">
+    <h1>第三次作业 · <span class="grad">PyTorch AI 美颜程序</span></h1>
+    <p class="lead">用 PyTorch 写一个能直接调用电脑摄像头的美颜程序：拍一张、美颜、自动保存。提供「轻量滤波」和「GFPGAN 真模型」两种模式。</p>
+
+    <h2><span class="num">★</span>先看效果</h2>
+    <p>左图是程序生成的合成测试脸（带斑点），右图是经过美颜后的结果：斑点被淡化、皮肤更干净，而眼睛、眉毛、嘴唇等五官细节保持清晰。图像由本作业代码实际处理生成，非真实人物照片。</p>
+    <img class="hw3-demo" src="assets/hw3_demo.png" alt="美颜前后对比：左侧有斑点的合成脸，右侧为美颜后效果">
+
+    <h2><span class="num">1</span>这个作业做了什么</h2>
+    <p>任务要求是「用 PyTorch 写一段 AI 美颜代码，本地跑，能调用摄像头拍照并美颜」。我做的程序具备以下能力：</p>
+    <ul>
+      <li><b>直接调用摄像头</b>：双击启动器打开摄像头，点击画面或按空格拍照，拍完立刻美颜、保存、退出。</li>
+      <li><b>皮肤处理</b>：双边滤波磨皮（保边、不糊五官）、提亮去黄、混回皮肤纹理避免"蒙纱感"。</li>
+      <li><b>五官调整</b>：大眼、瘦脸、亮眼，基于 YuNet 检测的人脸 5 个关键点做局部形变。</li>
+      <li><b>两种模式</b>：轻量模式无需大模型、秒出；AI 模式接入腾讯 GFPGAN 预训练模型深度修复。</li>
+      <li><b>只美化人脸</b>：用检测框生成软掩码，背景完全不动。</li>
+    </ul>
+
+    <h2><span class="num">2</span>两种模式</h2>
+    <div class="hw3-grid">
+      <div class="hw3-card">
+        <span class="tag">MODE 1 · 轻量</span>
+        <h3>可微滤波流水线</h3>
+        <p>自己用 PyTorch 搭的 <code>BeautyNet</code>。核心是<b>双边滤波</b>：用 <code>F.unfold</code> 摊开每个像素的邻域，把「空间距离高斯」和「颜色相似度高斯」相乘作为权重，再加权求和。颜色接近的皮肤像素互相平均（斑点被抹平），眼珠眉毛颜色差太大不参与（五官保留）。再用 <code>grid_sample</code> 做五官形变。</p>
+        <p>这一模式<b>权重是固定公式</b>、不经过训练，但全程可微，结构上可以接训练。</p>
+      </div>
+      <div class="hw3-card ai">
+        <span class="tag">MODE 2 · AI 模型</span>
+        <h3>GFPGAN 预训练模型</h3>
+        <p>接入腾讯 TencentARC 的 <b>GFPGAN</b>（CVPR 2021）。这是<b>真正训练过</b>的人脸修复 GAN：在 FFHQ 高清人脸数据集上训练，约 <b>8600 万参数</b>，利用 StyleGAN2 先验把有瑕疵的脸重建成清晰好皮肤，所选版本自带美颜妆效。</p>
+        <p>流程：YuNet 检测 5 个关键点 → 仿射对齐到 512×512 → GFPGAN 推理 → 逆仿射贴回原图。</p>
+      </div>
+    </div>
+
+    <h2><span class="num">3</span>核心代码</h2>
+    <h3>双边滤波（轻量模式的核心）</h3>
+    <p>关键思想：普通卷积核是固定的，而双边滤波的权重<b>由图像内容动态决定</b>——这就是它能保边的原因。</p>
+    <pre><span class="c"># 摊开每个像素 k×k 的邻域</span>
+patches = F.<span class="k">unfold</span>(x, kernel_size=k, padding=k//2)
+neighbors = patches.view(B, C, k*k, N)
+center = x.reshape(B, C, 1, N)
+
+<span class="c"># 空间权重(离得近) × 颜色权重(颜色像)</span>
+spatial = torch.<span class="k">exp</span>(-d2 / (2*sigma_spatial**2))
+color   = torch.<span class="k">exp</span>(-color_d2 / (2*sigma_color**2))
+w = spatial * color
+w = w / w.<span class="k">sum</span>(dim=1, keepdim=<span class="k">True</span>)
+
+<span class="c"># 加权求和 = 新像素值</span>
+out = (neighbors * w.unsqueeze(1)).<span class="k">sum</span>(dim=2)</pre>
+    <h3>五官形变（grid_sample）</h3>
+    <p>大眼/瘦脸不是贴滤镜，而是给输出图每个像素指定"去原图哪个位置取色"的采样网格：</p>
+    <pre><span class="c"># 大眼：眼周局部径向放大，半径按两眼间距自适应</span>
+rx, ry = nx(iod*<span class="n">0.42</span>), ny(iod*<span class="n">0.42</span>)
+d = (((gx-ecx)/rx)**2 + ((gy-ecy)/ry)**2).sqrt()
+falloff = <span class="n">0.5</span>*(1+torch.cos(3.14159*d.clamp(0,1)))*(d&lt;1).float()
+gx = ecx + (gx-ecx)/(1+eye*falloff)
+
+<span class="c"># 瘦脸：以鼻尖为中轴，脸颊区域采样点向外移 → 脸变窄</span>
+gx = ncx + (gx-ncx)*(1 + slim*v_band*h_band)
+
+<span class="c"># 用采样网格取色，完成形变</span>
+warped = F.<span class="k">grid_sample</span>(x, grid, mode=<span class="s">'bilinear'</span>, align_corners=<span class="k">True</span>)</pre>
+    <h3>GFPGAN 推理（AI 模式）</h3>
+    <pre>net = GFPGANv1Clean(out_size=<span class="n">512</span>, num_style_feat=<span class="n">512</span>,
+               channel_multiplier=<span class="n">2</span>, num_mlp=<span class="n">8</span>,
+               input_is_latent=<span class="k">True</span>, different_w=<span class="k">True</span>, sft_half=<span class="k">True</span>)
+net.load_state_dict(ckpt[<span class="s">'params_ema'</span>], strict=<span class="k">True</span>)  <span class="c"># 8600万训练参数</span>
+x = (rgb/<span class="n">255</span> - <span class="n">0.5</span>) / <span class="n">0.5</span>              <span class="c"># 归一化到[-1,1]</span>
+with torch.<span class="k">no_grad</span>():
+    out = net(x, return_rgb=<span class="k">False</span>, weight=<span class="n">0.5</span>)[<span class="n">0</span>]</pre>
+
+    <h2><span class="num">4</span>这是"神经网络"吗？</h2>
+    <div class="hw3-note"><b>如实说明：</b>轻量模式的 <code>BeautyNet</code> 虽然继承了 <code>nn.Module</code>，但里面是<b>手工设定的固定权重</b>（高斯公式），没有训练、没有 loss、没有数据集——本质是"用 PyTorch 张量运算表达的可微图像滤波器"，不是训练出来的神经网络。AI 模式的 GFPGAN 才是<b>真正训练过</b>的模型（8600 万参数）。作业报告里对两者做了明确区分。</div>
+    <table class="hw3-table">
+      <tr><th>对比项</th><th>轻量模式</th><th>AI 模式</th></tr>
+      <tr><td>权重来源</td><td>手写高斯公式</td><td>FFHQ 数据集训练得到</td></tr>
+      <tr><td>是否需要训练</td><td>否</td><td>已训练（腾讯训练）</td></tr>
+      <tr><td>参数量</td><td>0（无学习参数）</td><td>约 8600 万</td></tr>
+      <tr><td>运行速度</td><td>秒出</td><td>CPU 约数秒</td></tr>
+    </table>
+
+    <h2><span class="num">5</span>怎么运行</h2>
+    <p>下载对应代码包，解压后：</p>
+    <ul>
+      <li><b>轻量模式</b>：双击 <code>1/运行AI美颜.command</code> → 允许摄像头 → 点击画面或按空格拍照 → 存到 <code>1/beauty_result.jpg</code>。</li>
+      <li><b>AI 模式</b>：需额外下载 GFPGAN 权重（下面有链接），放到 <code>2/models/</code>，然后双击 <code>2/运行AI模式(GFPGAN).command</code>。</li>
+      <li>想调五官强度：打开轻量模式的启动器，改最后一行 <code>--eye / --slim / --brighten</code> 三个数字（0=关闭）。</li>
+    </ul>
+    <p>环境：Python 3.14、PyTorch 2.11、OpenCV 5（机器已配好；代码里的 GFPGAN 依赖已内置，无需额外安装 basicsr）。</p>
+
+    <h2><span class="num">6</span>代码下载</h2>
+    <div class="hw3-dl">
+      <a href="assets/beauty_light.zip">↓ 轻量模式完整代码（含模型）</a>
+      <a href="assets/beauty_ai_code.zip">↓ AI 模式代码</a>
+      <a href="https://github.com/TencentARC/GFPGAN/releases/download/v0.2.0/GFPGANCleanv1-NoCE-C2.pth">↓ GFPGAN 权重 332MB（AI 模式需要）</a>
+    </div>
+    <div class="hw3-note">说明：GFPGAN 权重 332MB 超过 GitHub 单文件 100MB 限制，无法随本站提供，需从官方 release 下载后放到 <code>2/models/</code>。AI 模式代码包里已内置所需的 GFPGAN 网络结构代码，无需安装 basicsr。</div>
+
+  </div>
+  <div class="backbar" style="padding-left:0"><span class="backbtn">← 返回作业目录</span></div>
+</div>
 <div class="backbar" style="padding-left:0"><span class="backbtn">← 返回作业目录</span></div>
   </div>
 </div>
