@@ -1648,6 +1648,52 @@ print("预测 =", pred.flatten().tolist())   # -&gt; [0,1,1,0] 全对</pre></div
   .hw3-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
   .hw3-table th,.hw3-table td{border:1px solid var(--line);padding:10px 12px;text-align:left}
   .hw3-table th{background:#eef2ff;color:#3730a3;font-weight:800}
+  /* ===== hw3 交互式原理讲解 ===== */
+  .xsec{margin-top:30px}
+  .xsec>h3{font-size:17px;font-weight:800;color:#3730a3;margin:0 0 12px}
+  .xlead{font-size:14.5px;color:#475569;line-height:1.85;margin:6px 0 14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+  .tabbtn{border:1px solid var(--line);background:#fff;color:#475569;font-size:13.5px;font-weight:700;
+      padding:9px 18px;border-radius:10px;cursor:pointer;transition:.18s}
+  .tabbtn:hover{border-color:#818cf8;color:#4338ca}
+  .tabbtn.on{background:linear-gradient(100deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+  .tabpane{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .tabpane.on{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .tabpane h4{margin:0 0 8px;font-size:16px;color:#312e81}
+  .tabpane p{font-size:14px;line-height:1.85;color:#374151;margin:8px 0}
+  .verdict{display:inline-block;font:800 12px ui-monospace,Menlo,monospace;padding:5px 12px;border-radius:8px;margin-bottom:10px}
+  .verdict.no{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .verdict.yes{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:16px 0}
+  .fnode{flex:1;min-width:120px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 12px;position:relative;text-align:center}
+  .fnode b{display:block;font-size:13.5px;color:#3730a3;margin-bottom:5px}
+  .fnode span{font-size:11.5px;color:#64748b;line-height:1.6;display:block}
+  .farr{display:flex;align-items:center;color:#a5b4fc;font-size:20px;padding:0 6px;flex:none}
+  @media(max-width:760px){.farr{transform:rotate(90deg);padding:6px 0}}
+  .stepper{margin-top:14px}
+  .stepbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .stepdot{flex:1;min-width:96px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 8px;
+      cursor:pointer;text-align:center;font-size:12.5px;font-weight:700;color:#64748b;transition:.18s}
+  .stepdot:hover{border-color:#818cf8}
+  .stepdot.on{background:#eef2ff;border-color:#6366f1;color:#4338ca}
+  .stepdot.done{background:#f0fdf4;border-color:#86efac;color:#15803d}
+  .stepcard{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:150px}
+  .stepcard h4{margin:0 0 8px;font-size:16px;color:#3730a3}
+  .stepcard p{font-size:14px;line-height:1.85;color:#374151;margin:7px 0}
+  .stepcard .kv{display:inline-block;background:#eef2ff;color:#4338ca;font:700 12px ui-monospace,Menlo,monospace;
+      padding:3px 9px;border-radius:6px;margin:3px 5px 3px 0}
+  .stepnav{display:flex;justify-content:space-between;margin-top:12px}
+  .stepnav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 16px;font-size:13px;
+      font-weight:700;color:#4338ca;cursor:pointer}
+  .stepnav button:hover:not(:disabled){background:#eef2ff}
+  .stepnav button:disabled{opacity:.4;cursor:default}
+  .vizbox{background:#0f172a;border-radius:14px;padding:14px;margin-top:12px;overflow:auto}
+  .vizbox svg{display:block;width:100%;height:auto}
+  .svgt{font:600 13px ui-sans-serif,system-ui;fill:#e2e8f0}
+  .svgs{font:400 11px ui-sans-serif,system-ui;fill:#94a3b8}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#64748b}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style>
 
 
@@ -1673,8 +1719,8 @@ print("预测 =", pred.flatten().tolist())   # -&gt; [0,1,1,0] 全对</pre></div
       <li><b>轻量模式</b>：磨皮和提亮比较克制，皮肤瑕疵淡化、气色变好，五官与背景几乎不变，整体接近"轻微修图"。</li>
       <li><b>AI 模式</b>：GFPGAN 用生成式先验重建人脸，皮肤更光滑细致、牙齿明显变白、面部更立体，属于"深度精修"，但也会轻微改变一些面部细节。</li>
     </ul>
-    <img class="hw3-demo" src="assets/hw3_modes_compare.png" alt="同一张照片的三种结果：原图、轻量模式美颜、GFPGAN AI 模式美颜对比">
-    <p style="font-size:13px;color:#64748b">测试图为 NASA 公版宇航员肖像（scikit-image 内置标准测试图），不涉及个人照片。</p>
+    <img class="hw3-demo" src="assets/hw3_local_compare.png" alt="同一张照片的三种结果：原图、轻量模式美颜、GFPGAN AI 模式美颜对比">
+    <p style="font-size:13px;color:#64748b">对比使用同一张本人本地照片，三种结果并排展示，方便直观比较两种模式的差别。</p>
 
     <h2><span class="num">1</span>这个作业做了什么</h2>
     <p>任务要求是「用 PyTorch 写一段 AI 美颜代码，本地跑，能调用摄像头拍照并美颜」。我做的程序具备以下能力：</p>
@@ -1740,15 +1786,86 @@ x = (rgb/<span class="n">255</span> - <span class="n">0.5</span>) / <span class=
 with torch.<span class="k">no_grad</span>():
     out = net(x, return_rgb=<span class="k">False</span>, weight=<span class="n">0.5</span>)[<span class="n">0</span>]</pre>
 
-    <h2><span class="num">4</span>这是"神经网络"吗？</h2>
-    <div class="hw3-note"><b>如实说明：</b>轻量模式的 <code>BeautyNet</code> 虽然继承了 <code>nn.Module</code>，但里面是<b>手工设定的固定权重</b>（高斯公式），没有训练、没有 loss、没有数据集——本质是"用 PyTorch 张量运算表达的可微图像滤波器"，不是训练出来的神经网络。AI 模式的 GFPGAN 才是<b>真正训练过</b>的模型（8600 万参数）。作业报告里对两者做了明确区分。</div>
-    <table class="hw3-table">
-      <tr><th>对比项</th><th>轻量模式</th><th>AI 模式</th></tr>
-      <tr><td>权重来源</td><td>手写高斯公式</td><td>FFHQ 数据集训练得到</td></tr>
-      <tr><td>是否需要训练</td><td>否</td><td>已训练（腾讯训练）</td></tr>
-      <tr><td>参数量</td><td>0（无学习参数）</td><td>约 8600 万</td></tr>
-      <tr><td>运行速度</td><td>秒出</td><td>CPU 约数秒</td></tr>
-    </table>
+    <h2><span class="num">4</span>美颜背后的逻辑（可交互讲解）</h2>
+    <p class="xlead">这一节回答三个问题：这算神经网络吗？如果是，它怎么训练出来的？训练好之后又是怎么一步步把照片变美的？点击下面的标签和步骤自己探索。</p>
+
+    <div class="xsec">
+      <h3>问题一：这算"神经网络"吗？</h3>
+      <p class="xlead">答案是"两个模式，两种答案"。切换标签看区别：</p>
+      <div class="tabs" id="q1tabs">
+        <button class="tabbtn on" data-t="light">轻量模式 · 固定滤波器</button>
+        <button class="tabbtn" data-t="ai">AI 模式 · 真神经网络</button>
+      </div>
+      <div class="tabpane on" id="q1-light">
+        <span class="verdict no">不是训练出来的神经网络</span>
+        <h4>它是一个"用 PyTorch 表达的固定图像滤波器"</h4>
+        <p><code>BeautyNet</code> 虽然继承了 <code>nn.Module</code>，但里面的卷积核是<b>高斯公式当场算出来的常数</b>（<code>register_buffer</code>），不是 <code>nn.Parameter</code>。没有训练集、没有 loss、没有反向传播 —— 权重永远不会被优化器改动。</p>
+        <p>它的价值在于：把传统图像处理写成了<b>可微的张量运算</b>，结构上可以接训练；而且磨皮逻辑清晰可控（双边滤波 + 混回纹理）。</p>
+        <div class="vizbox">
+          <svg viewBox="0 0 700 190" role="img" aria-label="固定滤波器示意图">
+            <text class="svgt" x="14" y="24">输入图像 → 手写公式计算权重 → 加权平均 → 输出（权重永远不变）</text>
+            <rect x="14" y="46" width="130" height="72" rx="10" fill="#1e293b" stroke="#64748b"/>
+            <text class="svgt" x="79" y="86" text-anchor="middle">输入图像</text>
+            <path d="M150 82 L196 82" stroke="#818cf8" stroke-width="2" marker-end="url(#ar)"/>
+            <rect x="202" y="46" width="180" height="72" rx="10" fill="#312e81" stroke="#a5b4fc"/>
+            <text class="svgt" x="292" y="76" text-anchor="middle">高斯公式（写死的）</text>
+            <text class="svgs" x="292" y="97" text-anchor="middle">w = exp(-d²/2σ²)</text>
+            <path d="M388 82 L434 82" stroke="#818cf8" stroke-width="2" marker-end="url(#ar)"/>
+            <rect x="440" y="46" width="130" height="72" rx="10" fill="#1e293b" stroke="#64748b"/>
+            <text class="svgt" x="505" y="86" text-anchor="middle">加权平均</text>
+            <path d="M576 82 L622 82" stroke="#818cf8" stroke-width="2" marker-end="url(#ar)"/>
+            <rect x="628" y="46" width="60" height="72" rx="10" fill="#065f46" stroke="#34d399"/>
+            <text class="svgt" x="658" y="86" text-anchor="middle">输出</text>
+            <text class="svgs" x="14" y="150">训练数据量：0　　训练时间：0　　可学习参数：0</text>
+            <text class="svgs" x="14" y="172">→ 优点：快、可控、不依赖数据集；缺点：只会按人写的规则处理，学不会"哪颗痣该留、哪颗斑该去"。</text>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          </svg>
+        </div>
+      </div>
+      <div class="tabpane" id="q1-ai">
+        <span class="verdict yes">是真正训练过的神经网络（GAN）</span>
+        <h4>GFPGAN：8600 万参数，从 7 万张高清人脸里学出来的</h4>
+        <p>它的卷积核权重不是人写的公式，而是<b>反向传播从数据里学出来的几千万个数字</b>。人并不知道第 37 层某个卷积核为什么是 0.0238 —— 那是梯度下降找到的。这个模型利用 StyleGAN2 学到的"人脸长什么样"的先验，把有瑕疵的脸重建成清晰好皮肤。</p>
+        <div class="flow">
+          <div class="fnode"><b>编码器</b><span>把输入脸压成特征</span></div><div class="farr">→</div>
+          <div class="fnode"><b>StyleGAN2 先验</b><span>提供"标准人脸"知识</span></div><div class="farr">→</div>
+          <div class="fnode"><b>解码器</b><span>逐层重建清晰人脸</span></div><div class="farr">→</div>
+          <div class="fnode"><b>输出</b><span>修复后的脸</span></div>
+        </div>
+        <p class="xlead">下面两节用步骤条讲清楚：这么一个网络<b>怎么被训练出来</b>，以及训练好后<b>怎么执行美颜</b>。点步骤切换。</p>
+      </div>
+    </div>
+
+    <div class="xsec">
+      <h3>问题二：这个神经网络是怎么训练出来的？</h3>
+      <div class="stepper" id="trainStep">
+        <div class="stepbar">
+          <div class="stepdot on" data-i="0">1 准备数据</div>
+          <div class="stepdot" data-i="1">2 制造退化</div>
+          <div class="stepdot" data-i="2">3 训练网络</div>
+          <div class="stepdot" data-i="3">4 得到模型</div>
+        </div>
+        <div class="stepcard" id="trainCard"></div>
+        <div class="stepnav"><button id="trainStepPrev">← 上一步</button><button id="trainStepNext">下一步 →</button></div>
+      </div>
+    </div>
+
+    <div class="xsec">
+      <h3>问题三：训练好后怎么执行美颜？</h3>
+      <div class="stepper" id="inferStep">
+        <div class="stepbar">
+          <div class="stepdot on" data-i="0">1 拍照</div>
+          <div class="stepdot" data-i="1">2 找关键点</div>
+          <div class="stepdot" data-i="2">3 对齐</div>
+          <div class="stepdot" data-i="3">4 模型推理</div>
+          <div class="stepdot" data-i="4">5 贴回保存</div>
+        </div>
+        <div class="stepcard" id="inferCard"></div>
+        <div class="stepnav"><button id="inferStepPrev">← 上一步</button><button id="inferStepNext">下一步 →</button></div>
+      </div>
+    </div>
+
+    <div class="hw3-note"><b>一句话总结：</b>轻量模式是"人写规则、 PyTorch 执行"，权重来自高斯公式，不算训练型神经网络；AI 模式的 GFPGAN 是"数据训练出来的网络"，权重来自 FFHQ 数据集的反向传播，训练完把权重存成 332MB 文件，运行时加载它、把脸对齐到 512×512 送进去、再把结果贴回原图。</div>
 
     <h2><span class="num">5</span>怎么运行</h2>
     <p>下载对应代码包，解压后：</p>
@@ -1758,6 +1875,52 @@ with torch.<span class="k">no_grad</span>():
       <li>想调五官强度：打开轻量模式的启动器，改最后一行 <code>--eye / --slim / --brighten</code> 三个数字（0=关闭）。</li>
     </ul>
     <p>环境：Python 3.14、PyTorch 2.11、OpenCV 5（机器已配好；代码里的 GFPGAN 依赖已内置，无需额外安装 basicsr）。</p>
+
+<script>
+
+/* ===== hw3 交互讲解 ===== */
+(function(){
+  var tabs=document.querySelectorAll('#q1tabs .tabbtn');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.getElementById('q1-light').classList.toggle('on',b.dataset.t==='light');
+    document.getElementById('q1-ai').classList.toggle('on',b.dataset.t==='ai');
+  });});
+
+  function makeStepper(id,cardId,steps){
+    var dots=document.querySelectorAll('#'+id+' .stepdot');
+    var card=document.getElementById(cardId);
+    var prev=document.getElementById(id+'Prev'), next=document.getElementById(id+'Next');
+    var cur=0;
+    function render(){
+      card.innerHTML='<h4>'+steps[cur].t+'</h4>'+steps[cur].h;
+      dots.forEach(function(d,i){
+        d.classList.toggle('on',i===cur);
+        d.classList.toggle('done',i<cur);
+      });
+      prev.disabled=cur===0; next.disabled=cur===steps.length-1;
+    }
+    dots.forEach(function(d){d.addEventListener('click',function(){cur=+d.dataset.i;render();});});
+    prev.addEventListener('click',function(){if(cur>0){cur--;render();}});
+    next.addEventListener('click',function(){if(cur<steps.length-1){cur++;render();}});
+    render();
+  }
+  makeStepper('trainStep','trainCard',[
+    {t:'第 1 步 · 准备高清人脸数据',h:'<p>收集约 <b>7 万张</b>高清人脸（FFHQ 数据集）。这些是"标准答案"，记作 <span class="kv">清晰原图 y</span>。没有这一步，网络就不知道"好的皮肤"长什么样。</p><p class="xlead">这一步只做一次，由模型作者（腾讯）完成，不需要你在作业里做。</p>'},
+    {t:'第 2 步 · 人工制造"退化"，做成训练对',h:'<p>把清晰原图<b>故意弄坏</b>：加模糊、加噪声、降分辨率、模拟压缩伪影，得到 <span class="kv">低质输入 x</span>。</p><p>于是每一张训练样本都是一对：<span class="kv">x（坏脸）</span> → <span class="kv">y（好脸）</span>。网络要学的就是"从坏脸恢复到好脸"的映射。</p>'},
+    {t:'第 3 步 · 训练：让网络自己学',h:'<p>把 x 送进网络，得到输出 ŷ；拿 ŷ 和标准答案 y 比较，算出<b>损失</b>（像素误差 + 感知误差 + 对抗损失）。</p><p>然后用<b>反向传播</b>调整网络里 8600 万个权重，让下次输出更接近 y。重复几百万次，权重逐渐收敛。</p><p class="xlead"><span class="kv">输入 x</span> → <span class="kv">网络 ŷ</span> → <span class="kv">和 y 比较算 loss</span> → <span class="kv">反向传播改权重</span> → 循环</p>'},
+    {t:'第 4 步 · 保存成可下载的模型文件',h:'<p>训练完成后，把学到的 8600 万个权重数字存成一个文件：<code>GFPGANCleanv1-NoCE-C2.pth</code>（332MB）。</p><p>这个文件就是"训练好的神经网络"的全部 —— 作业运行时加载它，<b>不需要再训练</b>，只做前向推理。</p><p class="xlead">你下载的模型 = 别人花大量数据和算力训练好的成果。</p>'}
+  ]);
+  makeStepper('inferStep','inferCard',[
+    {t:'第 1 步 · 摄像头拍照',h:'<p>双击启动器 → 打开摄像头 → 点击画面或按空格。程序抓下当前这一帧原始画面（BGR 图像）。</p><p class="xlead">这一步只是"拿到一张照片"，还没有任何美颜发生。</p>'},
+    {t:'第 2 步 · YuNet 找人脸和 5 个关键点',h:'<p>用一个轻量的人脸检测模型（YuNet）找到脸的位置，并定位 <b>5 个关键点</b>：右眼、左眼、鼻尖、两个嘴角。</p><p class="xlead">这些点的作用是"对齐"——让不管歪头还是侧脸的人脸，都能摆正成统一姿态。</p>'},
+    {t:'第 3 步 · 仿射对齐到 512×512',h:'<p>根据 5 个关键点算一个<b>仿射变换</b>，把这张脸旋转缩放对齐到标准的 512×512 尺寸。</p><p>这是 GFPGAN 要求的输入格式，它是在对齐好的人脸上训练的，所以必须喂同样格式的图。</p>'},
+    {t:'第 4 步 · GFPGAN 前向推理（核心）',h:'<p>把 512×512 的脸归一化到 [-1,1]，送进 GFPGAN 网络：<b>编码器</b>提取特征 → <b>StyleGAN2 先验</b>提供"好皮肤"的知识 → <b>解码器</b>逐层重建出清晰脸。</p><p>这一步调用了训练好的 8600 万参数，CPU 上约需几秒。</p><p class="xlead">注意：这里只做<b>前向计算</b>，不改权重 —— 和训练时的反向传播完全不同。</p>'},
+    {t:'第 5 步 · 逆变换贴回原图并保存',h:'<p>把修复好的 512×512 人脸，用刚才仿射变换的<b>逆变换</b>贴回原始照片的位置。</p><p>用羽化椭圆掩码做平滑过渡（避免矩形接缝），只替换脸、背景保持原样，最后存成 <code>beauty_result.jpg</code>。</p><p class="xlead">至此一次完整的 AI 美颜结束，程序自动退出。</p>'}
+  ]);
+})();
+
+</script>
 
     <h2><span class="num">6</span>代码下载</h2>
     <div class="hw3-dl">
