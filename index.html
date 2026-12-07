@@ -1838,6 +1838,98 @@ print("预测 =", pred.flatten().tolist())   # -&gt; [0,1,1,0] 全对</pre></div
   </div>
 </div>
 
+<h2><span class="num">★</span>放大看：双边滤波到底在算什么</h2>
+<p class="xlead">在左图任意位置点一下（或按住拖动），右边会把这个像素周围 <b>9×9</b> 的邻域拆开：左半是邻居的真实颜色，右半是每格对中心的<b>权重</b>（越亮越算数）。往脸颊上点，和往眼珠上点，看到的是完全不同的两张图——这就是它「能磨皮、却不糊五官」的全部秘密。</p>
+
+<div class="micro" id="microLab">
+  <div class="micro-left">
+    <div class="micro-imgwrap">
+      <canvas id="microSrc" width="560" height="560"></canvas>
+      <div class="micro-pin" id="microPin"><i></i></div>
+    </div>
+    <div class="micro-btns">
+      <button class="micro-chip on" data-at="cheek">脸颊 · 皮肤</button>
+      <button class="micro-chip" data-at="brow">眉毛 · 边缘</button>
+      <button class="micro-chip" data-at="edge">脸部轮廓 · 强边缘</button>
+      <span class="micro-tip">或直接点图上任意位置</span>
+    </div>
+  </div>
+  <div class="micro-right">
+    <div class="micro-pair">
+      <div class="micro-cell">
+        <div class="micro-cap">邻域原图 ×9</div>
+        <canvas id="microPatch" width="180" height="180"></canvas>
+      </div>
+      <div class="micro-cell">
+        <div class="micro-cap">权重热力图</div>
+        <canvas id="microHeat" width="180" height="180"></canvas>
+      </div>
+    </div>
+    <div class="micro-eq" id="microEq">加载中…</div>
+    <div class="micro-ctrl">
+      <label>σ_color 颜色阈值</label>
+      <input type="range" id="microSigma" min="0.02" max="0.16" step="0.005" value="0.075">
+      <span id="microSigmaVal">0.075</span>
+    </div>
+    <div class="micro-verdict" id="microVerdict"></div>
+  </div>
+</div>
+
+<h2><span class="num">★</span>四步进化：同一个算法，加了什么才不“糊”</h2>
+<p class="xlead">同一张脸、同一张图、同一个强度，只改处理方式。每加一步只解决一个问题，你能看出它到底解决了什么。</p>
+
+<div class="hw3x" id="evoLab">
+  <div class="hw3x-head"><i></i>EVOLUTION · 4 STEPS</div>
+  <div class="hw3x-body">
+    <div class="evo-grid" id="evoGrid"></div>
+    <div class="evo-ctrl">
+      <label>处理强度</label>
+      <input type="range" id="evoStrength" min="0" max="1" step="0.02" value="0.72">
+      <span id="evoStrengthVal">0.72</span>
+    </div>
+  </div>
+</div>
+
+<h2><span class="num">★</span>用你自己的脸试试</h2>
+<p class="xlead">前面都是我的照片。这一块换成你的：上传一张正脸照，或者直接开摄像头。同一套算法立刻跑给你看——<b>全程在浏览器本地计算，照片不会传到任何服务器</b>。</p>
+
+<div class="hw3x" id="selfieLab">
+  <div class="hw3x-head"><i></i>TRY YOUR OWN FACE</div>
+  <div class="hw3x-body">
+    <div class="selfie-top">
+      <label class="selfie-btn"><input type="file" id="selfieFile" accept="image/*" hidden>↑ 选择照片</label>
+      <button class="selfie-btn" id="selfieCam">● 打开摄像头</button>
+      <button class="selfie-btn ghost" id="selfieStop" hidden>■ 关闭摄像头</button>
+      <button class="selfie-btn ghost" id="selfieDemo">▸ 用示例照片试试</button>
+      <button class="selfie-btn ghost" id="selfieRePick">↺ 重新标定眼睛</button>
+      <span class="selfie-hint" id="selfieHint">照片只在你的浏览器里处理，不会上传到任何服务器。</span>
+    </div>
+    <div class="selfie-body">
+      <div class="selfie-stage" id="selfieStage">
+        <canvas id="selfieCv" width="560" height="560"></canvas>
+        <div class="selfie-empty" id="selfieEmpty">
+          <b>还没有照片</b>
+          <span>↑ 选一张正脸照，或打开摄像头<br>推荐光线均匀、脸占画面 1/3 以上的照片</span>
+        </div>
+      </div>
+      <div class="selfie-panel">
+        <div class="selfie-step" id="selfieStep">① 先选择一张照片，或者打开摄像头</div>
+        <div class="selfie-presets">
+          <button data-p="natural">自然</button>
+          <button data-p="standard" class="on">标准</button>
+          <button data-p="strong">精致</button>
+        </div>
+        <div class="selfie-row" data-k="strength"><label>磨皮强度</label><input type="range" min="0" max="1" step="0.01" value="0.72"><span>0.72</span></div>
+        <div class="selfie-row" data-k="gamma"><label>提亮 gamma</label><input type="range" min="0.88" max="1.06" step="0.005" value="0.99"><span>0.990</span></div>
+        <div class="selfie-row" data-k="eye"><label>大眼（需标定眼睛）</label><input type="range" min="0" max="0.5" step="0.01" value="0.16"><span>0.16</span></div>
+        <div class="selfie-row" data-k="slim"><label>瘦脸（需标定眼睛）</label><input type="range" min="0" max="0.3" step="0.01" value="0.08"><span>0.08</span></div>
+        <div class="selfie-row" data-k="brighten"><label>亮眼（需标定眼睛）</label><input type="range" min="0" max="0.4" step="0.01" value="0.10"><span>0.10</span></div>
+        <button class="selfie-export" id="selfieExport">↓ 导出前后对比图 PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <h2><span class="num">3</span>核心代码</h2>
     <h3>双边滤波（轻量模式的核心）</h3>
     <p>关键思想：普通卷积核是固定的，而双边滤波的权重<b>由图像内容动态决定</b>——这就是它能保边的原因。</p>
@@ -2307,6 +2399,109 @@ renderFwd(0,1);
 
 </style>
 
+<style id="hw3-plus">
+/* ===== hw3 进阶交互：权重显微镜 / 四步进化 / 自己的脸 ===== */
+/* --- 通用小块 --- */
+.hw3x{margin-top:18px;border:1px solid var(--f1-line);background:var(--f1-surface);border-left:3px solid var(--f1-red)}
+.hw3x-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--f1-line);
+  font:800 11px var(--font-mono);letter-spacing:.18em;color:var(--f1-muted);text-transform:uppercase}
+.hw3x-head i{width:7px;height:7px;background:var(--f1-red);display:block}
+.hw3x-body{padding:16px}
+
+/* --- 权重显微镜 --- */
+.micro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media(max-width:860px){.micro{grid-template-columns:1fr}}
+.micro-left{padding:16px;border-right:1px solid var(--f1-line)}
+@media(max-width:860px){.micro-left{border-right:none;border-bottom:1px solid var(--f1-line)}}
+.micro-imgwrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000;cursor:crosshair;touch-action:none}
+.micro-imgwrap canvas{width:100%;height:100%;display:block}
+.micro-pin{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.micro-pin i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8);display:block}
+.micro-pin i::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(255,255,255,.35)}
+.micro-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.micro-chip{border:1px solid var(--f1-line2);background:var(--f1-surface3);color:var(--f1-muted);
+  font:800 11.5px var(--font-sans);padding:6px 12px;cursor:pointer;transition:var(--t-fast);font-family:inherit}
+.micro-chip:hover{color:#fff;border-color:var(--f1-red)}
+.micro-chip.on{background:var(--f1-red);border-color:var(--f1-red);color:#fff}
+.micro-tip{font:600 10.5px var(--font-mono);color:var(--f1-dim);letter-spacing:.04em}
+.micro-right{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.micro-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.micro-cell{min-width:0}
+.micro-cap{font:800 10px var(--font-mono);letter-spacing:.14em;color:var(--f1-dim);margin-bottom:6px;text-transform:uppercase}
+.micro-cell canvas{width:100%;height:auto;display:block;image-rendering:pixelated;background:#000;
+  border:1px solid var(--f1-line)}
+.micro-eq{background:#0b0b0e;border:1px solid var(--f1-line);padding:11px 13px;
+  font:600 11.5px/1.85 var(--font-mono);color:var(--f1-muted);white-space:pre-wrap;word-break:break-word}
+.micro-eq b{color:#fff}
+.micro-eq em{color:var(--f1-red);font-style:normal;font-weight:800}
+.micro-ctrl{display:grid;grid-template-columns:120px 1fr 54px;gap:10px;align-items:center}
+.micro-ctrl label{font:700 12px var(--font-sans);color:var(--f1-body)}
+.micro-ctrl input[type=range]{width:100%;accent-color:var(--f1-red);margin:0}
+.micro-ctrl span{font:800 11.5px var(--font-mono);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.micro-verdict{font-size:13px;line-height:1.8;color:var(--f1-body);padding:11px 13px;
+  background:rgba(225,6,0,.07);border-left:2px solid var(--f1-red)}
+.micro-verdict b{color:#fff}
+
+/* --- 四步进化 --- */
+.evo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.evo-grid{grid-template-columns:1fr}}
+.evo-cell{border:1px solid var(--f1-line);background:#0b0b0e;overflow:hidden}
+.evo-cell canvas{width:100%;height:auto;display:block;background:#000}
+.evo-meta{padding:10px 12px 12px;border-top:1px solid var(--f1-line)}
+.evo-meta h4{margin:0 0 4px;font-size:13.5px;color:#fff;display:flex;align-items:center;gap:8px}
+.evo-meta h4 b{font:900 16px var(--font-display);font-style:italic;color:var(--f1-red);line-height:1}
+.evo-meta p{margin:0;font-size:12px;line-height:1.65;color:var(--f1-muted)}
+.evo-tag{display:inline-block;font:800 9.5px var(--font-mono);letter-spacing:.1em;padding:2px 7px;
+  margin-top:7px;text-transform:uppercase}
+.evo-tag.bad{background:rgba(255,59,48,.16);color:#ff8f85;border:1px solid rgba(255,59,48,.35)}
+.evo-tag.mid{background:rgba(255,212,0,.14);color:#ffd400;border:1px solid rgba(255,212,0,.35)}
+.evo-tag.good{background:rgba(0,210,190,.14);color:#7ee7df;border:1px solid rgba(0,210,190,.35)}
+.evo-ctrl{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;margin-top:14px;
+  padding-top:14px;border-top:1px solid var(--f1-line)}
+.evo-ctrl label{font:700 12px var(--font-sans);color:var(--f1-body)}
+.evo-ctrl input[type=range]{width:100%;accent-color:var(--f1-red);margin:0}
+.evo-ctrl span{font:800 11.5px var(--font-mono);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- 自己的脸 --- */
+.selfie-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.selfie-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--f1-line2);
+  background:var(--f1-surface3);color:#fff;font:800 12px var(--font-sans);padding:9px 16px;cursor:pointer;
+  letter-spacing:.06em;transition:var(--t-fast);font-family:inherit}
+.selfie-btn:hover{background:var(--f1-red);border-color:var(--f1-red)}
+.selfie-btn[hidden]{display:none!important}
+.selfie-btn.ghost{background:transparent;color:var(--f1-muted)}
+.selfie-btn.ghost:hover{color:#fff;background:var(--f1-surface3);border-color:var(--f1-line2)}
+.selfie-hint{font:600 11px var(--font-mono);color:var(--f1-dim);letter-spacing:.02em;line-height:1.6}
+.selfie-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+@media(max-width:860px){.selfie-body{grid-template-columns:1fr}}
+.selfie-stage{position:relative;background:#000;border:1px solid var(--f1-line);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;min-height:220px;cursor:default}
+.selfie-stage.picking{cursor:crosshair}
+.selfie-stage canvas{max-width:100%;max-height:560px;width:auto;height:auto;display:block}
+.selfie-stage video{display:none}
+.selfie-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:var(--f1-dim);font:600 12px var(--font-mono);text-align:center;padding:20px}
+.selfie-empty b{color:var(--f1-muted);font-size:13px}
+.selfie-mark{position:absolute;width:14px;height:14px;border:2px solid var(--f1-teal);border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,.9)}
+.selfie-panel{min-width:0;display:flex;flex-direction:column;padding:10px 12px;background:#0b0b0e;
+  border:1px solid var(--f1-line)}
+.selfie-step{font:800 11px var(--font-mono);letter-spacing:.12em;color:var(--f1-red);margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--f1-line)}
+.selfie-row{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;margin:8px 0}
+.selfie-row label{font:700 12px var(--font-sans);color:var(--f1-body);grid-column:1/-1;margin-bottom:-2px}
+.selfie-row input[type=range]{width:100%;accent-color:var(--f1-red);margin:0}
+.selfie-row span{font:800 11px var(--font-mono);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.selfie-presets{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 4px}
+.selfie-presets button{flex:1;min-width:56px;border:1px solid var(--f1-line2);background:var(--f1-surface3);
+  color:var(--f1-muted);font:800 11px var(--font-sans);padding:6px 4px;cursor:pointer;transition:var(--t-fast);font-family:inherit}
+.selfie-presets button:hover{color:#fff;border-color:var(--f1-red)}
+.selfie-presets button.on{background:var(--f1-red);border-color:var(--f1-red);color:#fff}
+.selfie-export{margin-top:12px;width:100%;border:none;background:var(--f1-red);color:#fff;
+  font:800 12px var(--font-sans);padding:10px;cursor:pointer;letter-spacing:.08em;transition:var(--t-fast)}
+.selfie-export:hover{background:#ff1e12}
+</style>
 <style id="f1-theme">
 /* ============================================================
    F1 风格主题层 —— 覆盖在原有样式之上
@@ -3397,5 +3592,748 @@ footer{text-align:center;color:var(--f1-dim);font-size:12.5px;padding:44px 20px 
 
 </script>
 
+<script id="hw3-plus-js">
+/* ===== hw3 进阶交互：权重显微镜 / 四步进化 / 自己的脸 ===== */
+(function(){
+  'use strict';
+  var clamp=function(v,a,b){return v<a?a:(v>b?b:v);};
+  var FW=560,FH=560;
+  var FACE={bbox:[181.0,140.3,197.9,280.0],
+    lm:{eye_r:[223.4,250.2],eye_l:[319.0,255.7],nose:[262.5,316.3],
+        mouth_r:[226.4,355.0],mouth_l:[305.1,359.6]}};
+
+  function loadImg(src){
+    return new Promise(function(res,rej){
+      var im=new Image();
+      im.onload=function(){res(im);};
+      im.onerror=function(){rej(new Error(src));};
+      im.src=src;
+    });
+  }
+
+  /* ===================== 通用引擎（任意尺寸） ===================== */
+  function makeEngine(W,H){
+    var N=W*H;
+    var tmpCv=document.createElement('canvas'); tmpCv.width=W; tmpCv.height=H;
+    var tmpCtx=tmpCv.getContext('2d');
+
+    function fromImage(img){
+      tmpCtx.clearRect(0,0,W,H);
+      tmpCtx.drawImage(img,0,0,W,H);
+      var d=tmpCtx.getImageData(0,0,W,H).data, f=new Float32Array(N*3);
+      for(var i=0,j=0;i<d.length;i+=4,j+=3){f[j]=d[i]/255;f[j+1]=d[i+1]/255;f[j+2]=d[i+2]/255;}
+      return f;
+    }
+    function fromCanvas(cv){
+      tmpCtx.clearRect(0,0,W,H);
+      tmpCtx.drawImage(cv,0,0,W,H);
+      var d=tmpCtx.getImageData(0,0,W,H).data, f=new Float32Array(N*3);
+      for(var i=0,j=0;i<d.length;i+=4,j+=3){f[j]=d[i]/255;f[j+1]=d[i+1]/255;f[j+2]=d[i+2]/255;}
+      return f;
+    }
+    function put(ctx,f){
+      var id=tmpCtx.createImageData(W,H), d=id.data;
+      for(var i=0,j=0;i<d.length;i+=4,j+=3){
+        d[i]=f[j]*255; d[i+1]=f[j+1]*255; d[i+2]=f[j+2]*255; d[i+3]=255;
+      }
+      ctx.putImageData(id,0,0);
+    }
+    /* 双边滤波；half=true 时在半分辨率算再双线性放大（W/H 需为偶数） */
+    function bilateral(src,k,sigmaS,sigmaC,half){
+      var w,h,base,x,y,c,dy,dx,i;
+      if(half && W%2===0 && H%2===0){
+        w=W>>1; h=H>>1; base=new Float32Array(w*h*3);
+        for(y=0;y<h;y++)for(x=0;x<w;x++){
+          var o=(y*w+x)*3;
+          for(c=0;c<3;c++){
+            var i00=((y*2)*W+(x*2))*3+c, i01=((y*2)*W+(x*2+1))*3+c;
+            var i10=((y*2+1)*W+(x*2))*3+c, i11=((y*2+1)*W+(x*2+1))*3+c;
+            base[o+c]=(src[i00]+src[i01]+src[i10]+src[i11])*0.25;
+          }
+        }
+      }else{ w=W; h=H; base=src; }
+      var p=(k-1)>>1, sp=new Float32Array(k*k);
+      for(dy=-p;dy<=p;dy++)for(dx=-p;dx<=p;dx++)
+        sp[(dy+p)*k+(dx+p)]=Math.exp(-(dx*dx+dy*dy)/(2*sigmaS*sigmaS));
+      var LN=4096, LUT=new Float32Array(LN+1), iv=1/(2*sigmaC*sigmaC);
+      for(i=0;i<=LN;i++) LUT[i]=Math.exp(-(i/1365)*iv);
+      var out=new Float32Array(w*h*3);
+      for(y=0;y<h;y++)for(x=0;x<w;x++){
+        var c0=(y*w+x)*3, cr=base[c0],cg=base[c0+1],cb=base[c0+2];
+        var sw=0,sr=0,sg=0,sb=0;
+        for(dy=-p;dy<=p;dy++){
+          var yy=y+dy; if(yy<0)yy=0; else if(yy>=h)yy=h-1;
+          for(dx=-p;dx<=p;dx++){
+            var xx=x+dx; if(xx<0)xx=0; else if(xx>=w)xx=w-1;
+            var j=(yy*w+xx)*3;
+            var dr=base[j]-cr,dg=base[j+1]-cg,db=base[j+2]-cb;
+            var li=(dr*dr+dg*dg+db*db)*1365; if(li>LN)li=LN;
+            var wg=sp[(dy+p)*k+(dx+p)]*LUT[li|0];
+            sw+=wg; sr+=base[j]*wg; sg+=base[j+1]*wg; sb+=base[j+2]*wg;
+          }
+        }
+        var iw=1/(sw+1e-6);
+        out[c0]=sr*iw; out[c0+1]=sg*iw; out[c0+2]=sb*iw;
+      }
+      if(!(half && W%2===0 && H%2===0)) return out;
+      var up=new Float32Array(N*3);
+      for(var y2=0;y2<H;y2++){
+        var fy=(y2+0.5)/2-0.5, y0=Math.floor(fy), ty=fy-y0;
+        var ya=clamp(y0,0,h-1), yb=clamp(y0+1,0,h-1);
+        for(var x2=0;x2<W;x2++){
+          var fx=(x2+0.5)/2-0.5, x0=Math.floor(fx), tx=fx-x0;
+          var xa=clamp(x0,0,w-1), xb=clamp(x0+1,0,w-1);
+          var a00=(ya*w+xa)*3,a01=(ya*w+xb)*3,a10=(yb*w+xa)*3,a11=(yb*w+xb)*3;
+          var o2=(y2*W+x2)*3;
+          for(var c2=0;c2<3;c2++){
+            var t=out[a00+c2]*(1-tx)+out[a01+c2]*tx;
+            var b2=out[a10+c2]*(1-tx)+out[a11+c2]*tx;
+            up[o2+c2]=t*(1-ty)+b2*ty;
+          }
+        }
+      }
+      return up;
+    }
+    function boxRGB(src,r,horiz,dst){
+      var iarr=1/(2*r+1), i, x, y, ia, is, s0, s1, s2;
+      if(horiz){
+        for(y=0;y<H;y++){
+          s0=s1=s2=0;
+          for(i=-r;i<=r;i++){ ia=(y*W+clamp(i,0,W-1))*3; s0+=src[ia];s1+=src[ia+1];s2+=src[ia+2]; }
+          for(x=0;x<W;x++){
+            ia=(y*W+x)*3;
+            dst[ia]=s0*iarr; dst[ia+1]=s1*iarr; dst[ia+2]=s2*iarr;
+            var A=(y*W+clamp(x+r+1,0,W-1))*3, B=(y*W+clamp(x-r,0,W-1))*3;
+            s0+=src[A]-src[B]; s1+=src[A+1]-src[B+1]; s2+=src[A+2]-src[B+2];
+          }
+        }
+      }else{
+        for(x=0;x<W;x++){
+          s0=s1=s2=0;
+          for(i=-r;i<=r;i++){ ia=(clamp(i,0,H-1)*W+x)*3; s0+=src[ia];s1+=src[ia+1];s2+=src[ia+2]; }
+          for(y=0;y<H;y++){
+            ia=(y*W+x)*3;
+            dst[ia]=s0*iarr; dst[ia+1]=s1*iarr; dst[ia+2]=s2*iarr;
+            var A2=(clamp(y+r+1,0,H-1)*W+x)*3, B2=(clamp(y-r,0,H-1)*W+x)*3;
+            s0+=src[A2]-src[B2]; s1+=src[A2+1]-src[B2+1]; s2+=src[A2+2]-src[B2+2];
+          }
+        }
+      }
+    }
+    function gaussRGB(src,sigma){
+      var wIdeal=Math.sqrt((12*sigma*sigma/3)+1);
+      var wl=Math.floor(wIdeal); if(wl%2===0) wl--;
+      var wu=wl+2;
+      var m=Math.round((12*sigma*sigma-3*wl*wl-12*wl-9)/(-4*wl-4));
+      var A=new Float32Array(N*3), B=new Float32Array(N*3), cur=src, i;
+      for(i=0;i<3;i++){
+        var r=Math.max(1,Math.round(((i<m?wl:wu)-1)/2));
+        boxRGB(cur,r,true,A); boxRGB(A,r,false,B); cur=B;
+      }
+      return cur;
+    }
+    var G3=(function(){var a=Math.exp(-1/(2*0.81)),s=a+1+a;return [a/s,1/s,a/s];})();
+    function blur3(src){
+      var t=new Float32Array(N*3), o=new Float32Array(N*3), x, y, c;
+      for(y=0;y<H;y++)for(x=0;x<W;x++){
+        var xm=x>0?x-1:1, xp=x<W-1?x+1:W-2;
+        var i0=(y*W+x)*3, a=(y*W+xm)*3, b=(y*W+xp)*3;
+        for(c=0;c<3;c++) t[i0+c]=src[a+c]*G3[0]+src[i0+c]*G3[1]+src[b+c]*G3[2];
+      }
+      for(y=0;y<H;y++){
+        var ym=y>0?y-1:1, yp=y<H-1?y+1:H-2;
+        for(x=0;x<W;x++){
+          var j0=(y*W+x)*3, a2=(ym*W+x)*3, b2=(yp*W+x)*3;
+          for(c=0;c<3;c++) o[j0+c]=t[a2+c]*G3[0]+t[j0+c]*G3[1]+t[b2+c]*G3[2];
+        }
+      }
+      return o;
+    }
+    function gaussGray(src,sigma){
+      var wIdeal=Math.sqrt((12*sigma*sigma/3)+1);
+      var wl=Math.floor(wIdeal); if(wl%2===0) wl--;
+      var wu=wl+2;
+      var m=Math.round((12*sigma*sigma-3*wl*wl-12*wl-9)/(-4*wl-4));
+      var A=new Float32Array(N), B=new Float32Array(N), cur=src, i, x, y, s, ia, is;
+      for(var it=0;it<3;it++){
+        var r=Math.max(1,Math.round(((it<m?wl:wu)-1)/2)), ia2=1/(2*r+1);
+        for(y=0;y<H;y++){
+          s=0; for(i=-r;i<=r;i++) s+=cur[y*W+clamp(i,0,W-1)];
+          for(x=0;x<W;x++){
+            A[y*W+x]=s*ia2;
+            s+=cur[y*W+clamp(x+r+1,0,W-1)]-cur[y*W+clamp(x-r,0,W-1)];
+          }
+        }
+        for(x=0;x<W;x++){
+          s=0; for(i=-r;i<=r;i++) s+=A[clamp(i,0,H-1)*W+x];
+          for(y=0;y<H;y++){
+            B[y*W+x]=s*ia2;
+            s+=A[clamp(y+r+1,0,H-1)*W+x]-A[clamp(y-r,0,H-1)*W+x];
+          }
+        }
+        cur=B.slice();
+      }
+      return cur;
+    }
+    function maskRect(bbox,padRatio){
+      var bx=bbox[0],by=bbox[1],bw=bbox[2],bh=bbox[3];
+      var pad=(padRatio===undefined?0.10:padRatio)*Math.max(bw,bh);
+      var m=new Float32Array(N);
+      var x0=Math.max(0,Math.floor(bx-pad)), y0=Math.max(0,Math.floor(by-pad));
+      var x1=Math.min(W,Math.ceil(bx+bw+pad)), y1=Math.min(H,Math.ceil(by+bh+pad));
+      for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++) m[y*W+x]=1;
+      return gaussGray(m,Math.max(15,Math.min(bw,bh)*0.20));
+    }
+    function compose(orig,smooth,blur,mask,strength,detailKeep,gv){
+      var out=new Float32Array(N*3), GL=1024, lut=new Float32Array(GL+1), i;
+      for(i=0;i<=GL;i++) lut[i]=Math.pow(i/GL,gv);
+      for(i=0;i<N;i++){
+        var mm=mask?mask[i]*strength:strength, o=i*3;
+        for(var c=0;c<3;c++){
+          var v=smooth[o+c]+(orig[o+c]-blur[o+c])*detailKeep;
+          v=clamp(v,0,1); v=lut[(v*GL)|0];
+          out[o+c]=orig[o+c]*(1-mm)+v*mm;
+        }
+      }
+      return out;
+    }
+    function mix(a,b,mask,strength){
+      var out=new Float32Array(N*3);
+      for(var i=0;i<N;i++){
+        var mm=mask?mask[i]*strength:strength, o=i*3;
+        for(var c=0;c<3;c++) out[o+c]=a[o+c]*(1-mm)+b[o+c]*mm;
+      }
+      return out;
+    }
+    function warp(src,lm,bbox,eye,slim){
+      if(!lm||(eye<=0&&slim<=0)) return src;
+      var er=lm.eye_r, el=lm.eye_l, nose=lm.nose;
+      var iod=Math.abs(el[0]-er[0])||40;
+      var fw=(bbox&&bbox[2])||iod*2.6, fh=(bbox&&bbox[3])||iod*3.2;
+      var rx=iod*0.42, ry=iod*0.42;
+      var vy=Math.max(fh*0.22,1e-3), hx=Math.max(fw*0.42,1e-3);
+      var out=new Float32Array(N*3);
+      for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+        var gx=x, gy=y;
+        if(eye>0){
+          for(var e=0;e<2;e++){
+            var ex=e?el[0]:er[0], ey=e?el[1]:er[1];
+            var dx=(gx-ex)/rx, dy=(gy-ey)/ry, d=Math.sqrt(dx*dx+dy*dy);
+            if(d<1){
+              var sc=1+eye*0.5*(1+Math.cos(Math.PI*d));
+              gx=ex+(gx-ex)/sc; gy=ey+(gy-ey)/sc;
+            }
+          }
+        }
+        if(slim>0&&nose){
+          var vb=Math.exp(-Math.pow((gy-nose[1])/vy,2));
+          var hb=Math.exp(-Math.pow((gx-nose[0])/hx,2));
+          gx=nose[0]+(gx-nose[0])*(1+slim*vb*hb);
+        }
+        var x0=Math.floor(gx), y0=Math.floor(gy), tx=gx-x0, ty=gy-y0;
+        var xa=clamp(x0,0,W-1), xb=clamp(x0+1,0,W-1);
+        var ya=clamp(y0,0,H-1), yb=clamp(y0+1,0,H-1);
+        var i00=(ya*W+xa)*3,i01=(ya*W+xb)*3,i10=(yb*W+xa)*3,i11=(yb*W+xb)*3;
+        var o=(y*W+x)*3;
+        for(var c=0;c<3;c++){
+          var t=src[i00+c]*(1-tx)+src[i01+c]*tx;
+          var b=src[i10+c]*(1-tx)+src[i11+c]*tx;
+          out[o+c]=t*(1-ty)+b*ty;
+        }
+      }
+      return out;
+    }
+    function brighten(buf,lm,amount){
+      if(!lm||amount<=0) return buf;
+      var er=lm.eye_r, el=lm.eye_l;
+      var r2=(Math.abs(el[0]-er[0])||40)*0.30;
+      for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+        var m=0;
+        for(var e=0;e<2;e++){
+          var ex=e?el[0]:er[0], ey=e?el[1]:er[1];
+          var dx=(x-ex)/r2, dy=(y-ey)/r2, v=1-Math.sqrt(dx*dx+dy*dy);
+          if(v<0)v=0; if(v>m)m=v;
+        }
+        if(m>0){
+          var o=(y*W+x)*3, w=amount*m;
+          for(var c=0;c<3;c++) buf[o+c]=buf[o+c]+w*(1-buf[o+c]);
+        }
+      }
+      return buf;
+    }
+    return {W:W,H:H,N:N,fromImage:fromImage,fromCanvas:fromCanvas,put:put,
+            bilateral:bilateral,gaussRGB:gaussRGB,blur3:blur3,maskRect:maskRect,
+            compose:compose,mix:mix,warp:warp,brighten:brighten,gaussGray:gaussGray};
+  }
+
+  /* ===================== 1. 权重显微镜 ===================== */
+  (function(){
+    var wrap=document.getElementById('microLab');
+    if(!wrap) return;
+    var cv=document.getElementById('microSrc');
+    var patchCv=document.getElementById('microPatch'), heatCv=document.getElementById('microHeat');
+    var pin=document.getElementById('microPin');
+    var eq=document.getElementById('microEq'), verdict=document.getElementById('microVerdict');
+    var sigEl=document.getElementById('microSigma'), sigVal=document.getElementById('microSigmaVal');
+    var ctx=cv.getContext('2d'), pctx=patchCv.getContext('2d'), hctx=heatCv.getContext('2d');
+    var orig=null, px=329, py=384, sigma=0.075, K=9, P=(K-1)>>1;
+    /* 轻量模式在 280x280 半分辨率上算 k=9，等价到 560 原图上步长为 2 */
+    var STEP=2;
+    var CELL=patchCv.width/K;
+
+    function pixel(x,y){
+      x=clamp(x|0,0,FW-1); y=clamp(y|0,0,FH-1);
+      var i=(y*FW+x)*3;
+      return [orig[i],orig[i+1],orig[i+2]];
+    }
+    function analyze(){
+      if(!orig) return;
+      var c0=pixel(px,py), cells=[], sum=0, sum2=0, maxw=0;
+      for(var dy=-P;dy<=P;dy++){
+        for(var dx=-P;dx<=P;dx++){
+          var col=pixel(px+dx*STEP,py+dy*STEP);
+          var dr=col[0]-c0[0], dg=col[1]-c0[1], db=col[2]-c0[2];
+          var d2=dr*dr+dg*dg+db*db;
+          var w=Math.exp(-d2/(2*sigma*sigma))*Math.exp(-(dx*dx+dy*dy)/18);
+          cells.push({c:col,w:w,dx:dx,dy:dy,d2:d2});
+          sum+=w; sum2+=w*w; if(w>maxw)maxw=w;
+        }
+      }
+      var neff=sum*sum/(sum2+1e-9);
+      // 邻域原图
+      var pimg=pctx.createImageData(patchCv.width,patchCv.height), pd=pimg.data;
+      var heat=hctx.createImageData(heatCv.width,heatCv.height), hd=heat.data;
+      for(var cy=0;cy<K;cy++)for(var cx=0;cx<K;cx++){
+        var cell=cells[cy*K+cx];
+        var t=cell.w/(maxw||1);
+        var r=18+237*Math.pow(t,0.6), g=16+150*Math.pow(t,2.2), b=24+90*Math.pow(t,4);
+        for(var yy=0;yy<CELL;yy++)for(var xx=0;xx<CELL;xx++){
+          var i0=((cy*CELL+yy)*patchCv.width+(cx*CELL+xx))*4;
+          pd[i0]=cell.c[0]*255; pd[i0+1]=cell.c[1]*255; pd[i0+2]=cell.c[2]*255; pd[i0+3]=255;
+          hd[i0]=r; hd[i0+1]=g; hd[i0+2]=b; hd[i0+3]=255;
+        }
+      }
+      pctx.putImageData(pimg,0,0);
+      hctx.putImageData(heat,0,0);
+      // 网格线
+      pctx.strokeStyle='rgba(0,0,0,.35)'; pctx.lineWidth=1;
+      hctx.strokeStyle='rgba(255,255,255,.12)';
+      for(var i=1;i<K;i++){
+        pctx.beginPath();pctx.moveTo(i*CELL,0);pctx.lineTo(i*CELL,patchCv.height);pctx.stroke();
+        pctx.beginPath();pctx.moveTo(0,i*CELL);pctx.lineTo(patchCv.width,i*CELL);pctx.stroke();
+        hctx.beginPath();hctx.moveTo(i*CELL,0);hctx.lineTo(i*CELL,heatCv.height);hctx.stroke();
+        hctx.beginPath();hctx.moveTo(0,i*CELL);hctx.lineTo(heatCv.width,i*CELL);hctx.stroke();
+      }
+      // 中心框
+      hctx.strokeStyle='#fff'; hctx.lineWidth=2;
+      hctx.strokeRect(P*CELL+1,P*CELL+1,CELL-2,CELL-2);
+      pctx.strokeStyle='#fff'; pctx.lineWidth=2;
+      pctx.strokeRect(P*CELL+1,P*CELL+1,CELL-2,CELL-2);
+
+      var rgb='('+Math.round(c0[0]*255)+', '+Math.round(c0[1]*255)+', '+Math.round(c0[2]*255)+')';
+      eq.innerHTML='中心像素 '+(px|0)+','+(py|0)+'  RGB '+rgb+'\n'
+        +'w(dx,dy) = exp(−Δcolor² / 2σ²) × exp(−r² / 18)\n'
+        +'σ_color = '+sigma.toFixed(3)+'   ·   邻域 '+K+'×'+K+' × 步长 '+STEP+' = '+(K*K)+' 个\n'
+        +'<b>有效邻居数 n_eff</b> = <em>'+neff.toFixed(1)+'</em> / '+(K*K)
+        +'   ·   最大权重 '+maxw.toFixed(3);
+      if(neff>=45){
+        verdict.innerHTML='<b>这是平坦的皮肤区域。</b>81 个邻居里有大半颜色和中心几乎一样，权重接近，于是它们平等地参与平均——斑点、毛孔这种高点被周围皮肤的值拉平了，而且因为平均的是<b>相近的颜色</b>，不会留下一块糊斑。';
+      }else if(neff<=18){
+        verdict.innerHTML='<b>这里是边缘（眼珠／眉毛／发际线）。</b>颜色差得远，exp(−Δ²/2σ²) 立刻把权重压到接近 0，'+(K*K)+' 个邻居里真正参与平均的只有十几个——所以眼珠的黑色不会被周围皮肤拉浅，边界原样保留。这就是「保边」的全部机制。';
+      }else{
+        verdict.innerHTML='<b>这是过渡区。</b>一部分邻居颜色接近（权重高），一部分差得多（权重低），实际参与平均的邻居大约 '+neff.toFixed(0)+' 个。把 σ_color 调小 → 只信特别像的邻居，磨得更轻；调大 → 越来越多邻居进来，接近普通模糊。';
+      }
+    }
+    function movePin(){
+      pin.style.left=(px/FW*100)+'%'; pin.style.top=(py/FH*100)+'%';
+    }
+    function setPoint(x,y){
+      px=clamp(x,0,FW-1); py=clamp(y,0,FH-1);
+      movePin(); analyze();
+    }
+    function localXY(e){
+      var r=cv.getBoundingClientRect();
+      return [(e.clientX-r.left)/r.width*FW,(e.clientY-r.top)/r.height*FH];
+    }
+    var dragging=false;
+    var imgwrap=wrap.querySelector('.micro-imgwrap');
+    imgwrap.addEventListener('pointerdown',function(e){
+      dragging=true; if(imgwrap.setPointerCapture) imgwrap.setPointerCapture(e.pointerId);
+      var p=localXY(e); setPoint(p[0],p[1]);
+    });
+    imgwrap.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      var p=localXY(e); setPoint(p[0],p[1]);
+    });
+    imgwrap.addEventListener('pointerup',function(){dragging=false;});
+    imgwrap.addEventListener('pointercancel',function(){dragging=false;});
+
+    /* 坐标基于 assets/hw3_face_orig.jpg（560x560）；换素材需重新标定 */
+    var presets={cheek:[329,384],brow:[311,210],edge:[197,390]};
+    wrap.querySelectorAll('.micro-chip').forEach(function(b){
+      b.addEventListener('click',function(){
+        wrap.querySelectorAll('.micro-chip').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        var p=presets[b.dataset.at];
+        setPoint(p[0],p[1]);
+      });
+    });
+    sigEl.addEventListener('input',function(){
+      sigma=parseFloat(sigEl.value); sigVal.textContent=sigma.toFixed(3); analyze();
+    });
+
+    loadImg('assets/hw3_face_orig.jpg').then(function(im){
+      var e=makeEngine(FW,FH);
+      orig=e.fromImage(im);
+      ctx.drawImage(im,0,0,FW,FH);
+      movePin(); analyze();
+    }).catch(function(){
+      eq.textContent='素材加载失败：assets/hw3_face_orig.jpg';
+    });
+  })();
+
+  /* ===================== 2. 四步进化 ===================== */
+  (function(){
+    var host=document.getElementById('evoGrid');
+    if(!host) return;
+    var strengthEl=document.getElementById('evoStrength');
+    var strengthVal=document.getElementById('evoStrengthVal');
+    var state=null, busy=false, dirty=false, strength=0.72;
+
+    var PANELS=[
+      {t:'普通高斯模糊',d:'整张图一起平均，不看颜色。眼珠、眉毛、睫毛和皮肤被同等对待 → 五官直接糊掉。',tag:'失败',cls:'bad'},
+      {t:'双边滤波（不混回纹理）',d:'按颜色差加权，边界保住了；但皮肤的高频纹理也一起被平均掉，看起来像蒙了一层纱。',tag:'有瑕疵',cls:'mid'},
+      {t:'双边滤波 + 混回纹理',d:'把被削掉的高频细节按 55% 加回来，皮肤干净但仍有质感 —— "蒙纱感"消失。',tag:'可用',cls:'good'},
+      {t:'完整流水线（+提亮+五官）',d:'再叠加工夫：gamma 提亮 + 大眼 + 瘦脸 + 亮眼，这才是程序最终输出的结果。',tag:'最终',cls:'good'}
+    ];
+    PANELS.forEach(function(p,i){
+      var cell=document.createElement('div');
+      cell.className='evo-cell';
+      cell.innerHTML='<canvas width="560" height="560"></canvas>'
+        +'<div class="evo-meta"><h4><b>0'+(i+1)+'</b>'+p.t+'</h4><p>'+p.d+'</p>'
+        +'<span class="evo-tag '+p.cls+'">'+p.tag+'</span></div>';
+      host.appendChild(cell);
+    });
+    var canvases=host.querySelectorAll('canvas');
+
+    function render(){
+      if(!state) return;
+      if(busy){dirty=true;return;}
+      busy=true;
+      window.setTimeout(function(){
+        var e=state.e, orig=state.orig;
+        var GAUSS=4.0;
+        if(!state.gauss) state.gauss=e.gaussRGB(orig,GAUSS);
+        if(!state.smooth) state.smooth=e.bilateral(orig,9,3.0,0.075,true);
+        if(!state.blur) state.blur=e.blur3(orig);
+        var g=state.gauss, sm=state.smooth, bl=state.blur, mask=state.mask;
+        var p1=e.mix(orig,g,null,strength);
+        var p2=e.mix(orig,sm,mask,strength);
+        var p3=e.compose(orig,sm,bl,mask,strength,0.55,0.99);
+        var p4=e.warp(p3,FACE.lm,FACE.bbox,0.18,0.08);
+        p4=e.brighten(p4,FACE.lm,0.10);
+        [p1,p2,p3,p4].forEach(function(buf,i){
+          e.put(canvases[i].getContext('2d'),buf);
+        });
+        busy=false;
+        if(dirty){dirty=false;}
+      },20);
+    }
+    strengthEl.addEventListener('input',function(){
+      strength=parseFloat(strengthEl.value);
+      strengthVal.textContent=strength.toFixed(2);
+      render();
+    });
+    strengthVal.textContent=strength.toFixed(2);
+
+    Promise.all([loadImg('assets/hw3_face_orig.jpg')]).then(function(ims){
+      var e=makeEngine(FW,FH);
+      var orig=e.fromImage(ims[0]);
+      state={e:e,orig:orig,mask:e.maskRect(FACE.bbox,0.10),
+             gauss:null,smooth:null,blur:null};
+      render();
+    }).catch(function(){});
+  })();
+
+  /* ===================== 3. 用你自己的脸试试 ===================== */
+  (function(){
+    var host=document.getElementById('selfieLab');
+    if(!host) return;
+    var cv=document.getElementById('selfieCv'), ctx=cv.getContext('2d');
+    var stage=document.getElementById('selfieStage');
+    var empty=document.getElementById('selfieEmpty');
+    var step=document.getElementById('selfieStep');
+    var hint=document.getElementById('selfieHint');
+    var fileEl=document.getElementById('selfieFile');
+    var camBtn=document.getElementById('selfieCam');
+    var stopBtn=document.getElementById('selfieStop');
+    var expBtn=document.getElementById('selfieExport');
+    var video=document.createElement('video');
+    video.setAttribute('playsinline','');
+    video.muted=true;
+    stage.appendChild(video);
+
+    var S={mode:'idle', hasPhoto:false, img:null, W:0,H:0, e:null, orig:null, smooth:null, blur:null, mask:null,
+           lm:null, bbox:null, picks:[], out:null, stream:null, raf:0, last:0, lmApplied:false};
+    var P={strength:0.72,gamma:0.99,eye:0,slim:0,brighten:0.06};
+    var rows=host.querySelectorAll('.selfie-row');
+    var rafPending=false;
+
+    function fmt(k,v){return (k==='gamma')?v.toFixed(3):v.toFixed(2);}
+    rows.forEach(function(row){
+      var key=row.dataset.k, inp=row.querySelector('input'), val=row.querySelector('span');
+      inp.value=P[key];                       /* 以 P 为准，HTML 里的初始值只作占位 */
+      inp.addEventListener('input',function(){
+        P[key]=parseFloat(inp.value); val.textContent=fmt(key,P[key]);
+        host.querySelectorAll('.selfie-presets button').forEach(function(b){b.classList.remove('on');});
+        requestRender();
+      });
+      val.textContent=fmt(key,P[key]);
+    });
+    function requestRender(){
+      if(!S.hasPhoto||S.mode==='cam') return;
+      if(rafPending) return; rafPending=true;
+      window.setTimeout(function(){rafPending=false;render();},16);
+    }
+    function render(){
+      if(!S.orig||!S.e) return;
+      var e=S.e;
+      /* 双边滤波与高通参考与滑块无关，只在照片载入时算一次 */
+      var out=e.compose(S.orig,S.smooth,S.blur,S.mask,P.strength,0.55,P.gamma);
+      if(S.lm) out=e.warp(out,S.lm,S.bbox,P.eye,P.slim);
+      if(S.lm) out=e.brighten(out,S.lm,P.brighten);
+      e.put(ctx,out);
+      S.out=out;
+    }
+    function clearMarks(){
+      stage.querySelectorAll('.selfie-mark').forEach(function(m){m.remove();});
+    }
+    function setStep(t){step.textContent=t;}
+
+    function loadPhoto(im){
+      stopCam();
+      var mw=640;
+      var w=im.width,h=im.height;
+      var sc=Math.min(1,mw/Math.max(w,h));
+      w=Math.max(2,Math.round(w*sc)); h=Math.max(2,Math.round(h*sc));
+      if(w%2) w--; if(h%2) h--;
+      cv.width=w; cv.height=h;
+      ctx.clearRect(0,0,w,h); ctx.drawImage(im,0,0,w,h);
+      S.W=w; S.H=h; S.e=makeEngine(w,h);
+      S.orig=S.e.fromCanvas(cv);
+      /* 预计算：双边平滑 + 高通参考（不含五官，与参数无关） */
+      S.smooth=S.e.bilateral(S.orig,9,3.0,0.075,true);
+      S.blur=S.e.blur3(S.orig);
+      /* 先用「脸大致在画面中央」的估计，保证一上传就有正常效果 */
+      defaultFace(w,h);
+      S.picks=[]; S.hasPhoto=true; S.mode='photo'; S.lmApplied=false;
+      if(empty) empty.style.display='none';
+      stage.classList.remove('picking');
+      setStep('① 已估计脸部位置 · 直接拖右侧滑块调参');
+      hint.textContent='效果不准就点「重新标定眼睛」，在照片上点两下眼珠中心，大眼／瘦脸／亮眼会更准。';
+      render();
+    }
+    /* 默认人脸估计：脸占短边 62%，垂直居中略偏上 */
+    function defaultFace(w,h){
+      var fw=Math.min(w,h)*0.52, fh=fw*1.20;
+      var cx=w/2, cy=h*0.53, top=cy-fh/2;
+      S.bbox=[cx-fw/2, top, fw, fh];
+      var ey=top+fh*0.47;
+      S.lm={eye_r:[cx-fw*0.21, ey], eye_l:[cx+fw*0.21, ey], nose:[cx, ey+fh*0.22]};
+      S.mask=S.e.maskRect(S.bbox,0.10);
+    }
+
+    function mapClick(e){
+      var r=cv.getBoundingClientRect();
+      return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height];
+    }
+    stage.addEventListener('click',function(e){
+      if(S.mode!=='picking'||S.picks.length>=2) return;
+      var p=mapClick(e);
+      S.picks.push(p);
+      var mk=document.createElement('div');
+      mk.className='selfie-mark';
+      var rr=cv.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+      mk.style.left=(rr.left-sr.left+p[0]/cv.width*rr.width)+'px';
+      mk.style.top=(rr.top-sr.top+p[1]/cv.height*rr.height)+'px';
+      stage.appendChild(mk);
+      if(S.picks.length===1){
+        setStep('② 再点一下右眼中心');
+      }else{
+        S.mode='photo';
+        stage.classList.remove('picking');
+        var a=S.picks[0], b=S.picks[1];
+        var iod=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        var fw=iod*2.6, fh=iod*3.2;
+        S.lm={eye_r:a, eye_l:b, nose:[(a[0]+b[0])/2,(a[1]+b[1])/2+iod*0.55]};
+        S.bbox=[Math.min(a[0],b[0])-fw*0.25, Math.min(a[1],b[1])-fh*0.35, fw, fh];
+        S.mask=S.e.maskRect(S.bbox,0.10);
+        setStep('③ 标定完成 · 五官调整已自动打开');
+        if(!S.lmApplied){
+          S.lmApplied=true;
+          var sp=PRESETS.standard;
+          ['eye','slim','brighten'].forEach(function(k){
+            P[k]=sp[k];
+            var row=host.querySelector('.selfie-row[data-k="'+k+'"]');
+            if(row){ row.querySelector('input').value=P[k];
+                     row.querySelector('span').textContent=fmt(k,P[k]); }
+          });
+        }
+        hint.textContent='如果位置偏了，点「重新标定眼睛」再点一次。全程不上传服务器。';
+        render();
+      }
+    });
+
+    fileEl.addEventListener('change',function(){
+      var f=fileEl.files&&fileEl.files[0];
+      if(!f) return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        var im=new Image();
+        im.onload=function(){ loadPhoto(im); };
+        im.onerror=function(){ hint.textContent='这张图读不出来，换一张 JPG / PNG 试试。'; };
+        im.src=reader.result;
+      };
+      reader.readAsDataURL(f);
+      fileEl.value='';
+    });
+
+    function stopCam(){
+      if(S.stream){ S.stream.getTracks().forEach(function(t){t.stop();}); S.stream=null; }
+      if(S.raf){ cancelAnimationFrame(S.raf); S.raf=0; }
+      S.mode='idle';
+      if(stopBtn) stopBtn.hidden=true;
+    }
+    camBtn.addEventListener('click',function(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+        hint.textContent='这个浏览器不支持摄像头调用，换成「选择照片」吧。';
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}},audio:false})
+        .then(function(st){
+          S.stream=st; video.srcObject=st;
+          var pr=video.play(); if(pr&&pr.catch) pr.catch(function(){});
+          /* 摄像头帧尺寸与之前的照片不同，必须清掉照片相关缓存 */
+          S.hasPhoto=false; S.orig=null; S.smooth=null; S.blur=null;
+          S.mask=null; S.lm=null; S.bbox=null; S.out=null; S.picks=[];
+          clearMarks();
+          S.mode='cam';
+          stage.classList.remove('picking');
+          if(empty) empty.style.display='none';
+          if(stopBtn) stopBtn.hidden=false;
+          setStep('● 实时模式 · 摄像头画面逐帧美颜');
+          hint.textContent='实时模式下不做人脸检测，整幅画面做双边滤波 + 提亮；「磨皮强度」滑块依然有效。';
+          var vw=320, vh=240;
+          cv.width=vw; cv.height=vh;
+          S.W=vw; S.H=vh; S.e=makeEngine(vw,vh);
+          S.last=0;
+          camLoop();
+        })
+        .catch(function(err){
+          hint.textContent='摄像头打开失败（'+err.name+'）。可以直接用「选择照片」。';
+        });
+    });
+    if(stopBtn) stopBtn.addEventListener('click',function(){
+      stopCam();
+      if(empty) empty.style.display='';
+      setStep('① 先选择一张照片，或者打开摄像头');
+      hint.textContent='照片只在你的浏览器里处理，不会上传到任何服务器。';
+    });
+
+    var camTmp=document.createElement('canvas'), camLut=null, camLutG=-1;
+    function camLoop(){
+      S.raf=requestAnimationFrame(camLoop);
+      var now=performance.now();
+      if(now-S.last<120) return;
+      S.last=now;
+      if(!video.videoWidth||!S.stream) return;
+      var e=S.e;
+      camTmp.width=S.W; camTmp.height=S.H;
+      camTmp.getContext('2d').drawImage(video,0,0,S.W,S.H);
+      var f=e.fromCanvas(camTmp);
+      var sm=e.bilateral(f,5,2.5,0.085,false);
+      var out=e.mix(f,sm,null,P.strength);
+      if(camLutG!==P.gamma){
+        camLutG=P.gamma; camLut=new Float32Array(257);
+        for(var k2=0;k2<=256;k2++) camLut[k2]=Math.pow(k2/256,camLutG);
+      }
+      for(var i=0;i<out.length;i+=3){
+        out[i]=camLut[(clamp(out[i],0,1)*256)|0];
+        out[i+1]=camLut[(clamp(out[i+1],0,1)*256)|0];
+        out[i+2]=camLut[(clamp(out[i+2],0,1)*256)|0];
+      }
+      e.put(ctx,out);
+    }
+
+    /* 示例照片：没有素材的人也能立刻看到整条链路 */
+    var demoBtn=document.getElementById('selfieDemo');
+    if(demoBtn) demoBtn.addEventListener('click',function(){
+      if(demoBtn.dataset.busy) return;
+      demoBtn.dataset.busy='1';
+      hint.textContent='正在载入示例照片…';
+      loadImg('assets/hw3_face_orig.jpg').then(function(im){
+        demoBtn.dataset.busy='';
+        loadPhoto(im);
+        hint.textContent='这是作业里用的照片。换成你自己的：点「选择照片」或「打开摄像头」。';
+      }).catch(function(){
+        demoBtn.dataset.busy='';
+        hint.textContent='示例照片加载失败，请用「选择照片」。';
+      });
+    });
+
+    /* 预设 */
+    var PRESETS={
+      natural:{strength:0.45,gamma:0.995,eye:0.10,slim:0.05,brighten:0.06},
+      standard:{strength:0.72,gamma:0.99,eye:0.16,slim:0.08,brighten:0.10},
+      strong:{strength:1.0,gamma:0.975,eye:0.28,slim:0.16,brighten:0.18}
+    };
+    host.querySelectorAll('.selfie-presets button').forEach(function(b){
+      b.addEventListener('click',function(){
+        host.querySelectorAll('.selfie-presets button').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        var p=PRESETS[b.dataset.p];
+        if(!p) return;
+        for(var k in p) P[k]=p[k];
+        rows.forEach(function(row){
+          var key=row.dataset.k;
+          row.querySelector('input').value=P[key];
+          row.querySelector('span').textContent=fmt(key,P[key]);
+        });
+        requestRender();
+      });
+    });
+
+    /* 导出对比图 */
+    expBtn.addEventListener('click',function(){
+      if(!S.hasPhoto||!S.out){ hint.textContent='先选一张照片再导出。'; return; }
+      var w=S.W,h=S.H, out=document.createElement('canvas');
+      out.width=w*2+16; out.height=h+34;
+      var c=out.getContext('2d');
+      c.fillStyle='#0b0b0e'; c.fillRect(0,0,out.width,out.height);
+      var e=S.e;
+      var tmp=document.createElement('canvas'); tmp.width=w; tmp.height=h;
+      e.put(tmp.getContext('2d'),S.orig); c.drawImage(tmp,0,34);
+      e.put(tmp.getContext('2d'),S.out); c.drawImage(tmp,w+16,34);
+      c.fillStyle='#9a9aa8'; c.font='700 14px ui-monospace,Menlo,monospace';
+      c.fillText('BEFORE',12,22); c.fillText('AFTER',w+28,22);
+      var a=document.createElement('a');
+      a.download='beauty_compare.png';
+      a.href=out.toDataURL('image/png');
+      a.click();
+    });
+
+    /* 重新标定 */
+    var reBtn=document.getElementById('selfieRePick');
+    if(reBtn) reBtn.addEventListener('click',function(){
+      if(!S.hasPhoto) { hint.textContent='先选一张照片，再标定眼睛。'; return; }
+      S.picks=[]; S.lm=null; S.bbox=null;
+      S.mode='picking'; stage.classList.add('picking'); clearMarks();
+      S.lmApplied=false;
+      setStep('① 点一下左眼中心');
+      hint.textContent='点两下（左眼、右眼）就能让五官调整对准你的脸。';
+    });
+  })();
+})();
+</script>
 </body>
 </html>
