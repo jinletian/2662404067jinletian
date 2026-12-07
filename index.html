@@ -246,11 +246,11 @@
 <div id="f1wipe" aria-hidden="true"></div>
 
 <div id="tower">
-  <div class="tw-head"><i></i>TIMING TOWER</div>
+  <div class="tw-head"><i></i>作业导航</div>
   <button class="tw-item" data-view="main"><b>01</b><span>Agent 使用报告</span></button>
   <button class="tw-item" data-view="hw2"><b>02</b><span>XOR 代码解析</span></button>
   <button class="tw-item" data-view="hw3"><b>03</b><span>AI 美颜程序</span></button>
-  <div class="tw-prog">LAP <b id="twPct">0%</b></div>
+  <div class="tw-prog">阅读进度 <b id="twPct">0%</b></div>
   <button class="tw-back">◀ 返回作业目录</button>
 </div>
 
@@ -263,17 +263,15 @@
   <div class="intro-grid"></div>
   <div class="intro-glow"></div>
 
-  <!-- 五盏发车灯：依次点亮 → 同时熄灭 = LIGHTS OUT -->
   <div id="lights" aria-hidden="true">
     <span class="lt"></span><span class="lt"></span><span class="lt"></span><span class="lt"></span><span class="lt"></span>
-    <span class="lbl">START LIGHTS</span>
   </div>
 
   <div class="intro-inner">
     <div class="intro-top">
-      <span class="intro-badge">DRIVER · 2662404067</span>
+      <span class="intro-badge">ID · 2662404067</span>
       <span class="intro-rule"></span>
-      <span class="intro-badge alt">SEASON 2026</span>
+      <span class="intro-badge alt">2026 学年</span>
     </div>
 
     <div class="intro-emblem">
@@ -306,7 +304,7 @@
       <div class="intro-chap"><b>02</b><span>PyTorch XOR 解析 · 含 3D 演示</span></div>
       <div class="intro-chap"><b>03</b><span>PyTorch AI 美颜 · 摄像头实时美颜</span></div>
     </div>
-    <button class="intro-btn" id="enterBtn">灯灭发车 · 进入作业 &nbsp;→</button>
+    <button class="intro-btn" id="enterBtn">进入作业 &nbsp;→</button>
     <div class="intro-hint">点击按钮，或按 ENTER / 空格</div>
   </div>
 </div>
@@ -332,11 +330,11 @@
 <!-- 作业目录选择器（进站首屏） -->
 <div id="menu" class="view active">
   <div class="f1-menuhead f1-rv">
-    <div class="f1-kicker"><span>2026 SEASON · 3 ROUNDS</span></div>
+    <div class="f1-kicker"><span>人工智能概论 · 共 3 次作业</span></div>
     <div class="mtitle">2662404067 <span class="red">金乐添</span><br><span class="grad">COURSE PORTFOLIO</span></div>
-    <div class="msub">人工智能概论 · 作业提交站。三个分站赛对应三次课程作业，点卡片进入，也可以直接按键盘 1 / 2 / 3。</div>
+    <div class="msub">人工智能概论 · 作业提交站。三次课程作业各自成页，点卡片进入，也可以直接按键盘 1 / 2 / 3。</div>
     <div class="f1-stats">
-      <div class="f1-stat"><b>03<i>.</i></b><span>ROUNDS 完成</span></div>
+      <div class="f1-stat"><b>03<i>.</i></b><span>次作业已提交</span></div>
       <div class="f1-stat"><b>21<i>.</i></b><span>真实 AGENT 任务</span></div>
       <div class="f1-stat"><b>300<i>.</i></b><span>轮 XOR 训练数据</span></div>
       <div class="f1-stat"><b>86<i>M</i></b><span>GFPGAN 参数</span></div>
@@ -346,7 +344,7 @@
   <div class="hwcards">
     <div class="hwcard c1" data-view="main">
       <div class="hwcard-num">01</div>
-      <div class="hnum">ROUND 01 · AGENT</div>
+      <div class="hnum">作业 01 · AGENT</div>
       <div class="ht">AI Agent 使用报告</div>
       <div class="hd">对比 WorkBuddy / Trae / Claude 三类 Agent 的真实任务、结果与使用体验。</div>
       <div class="hwcard-meta"><span>3 个 Agent</span><span>21 项任务</span><span>成功率统计</span></div>
@@ -354,7 +352,7 @@
     </div>
     <div class="hwcard c2" data-view="hw2">
       <div class="hwcard-num">02</div>
-      <div class="hnum">ROUND 02 · PYTORCH</div>
+      <div class="hnum">作业 02 · PYTORCH</div>
       <div class="ht">PyTorch XOR 代码解析</div>
       <div class="hd">用 2-2-1 sigmoid 网络分类 XOR，含逐行中文解析、完整代码与运行结果。</div>
       <div class="hwcard-meta"><span>3D 第一人称</span><span>交互实验台</span><span>300 轮</span></div>
@@ -362,7 +360,7 @@
     </div>
     <div class="hwcard c3" data-view="hw3">
       <div class="hwcard-num">03</div>
-      <div class="hnum">ROUND 03 · VISION</div>
+      <div class="hnum">作业 03 · VISION</div>
       <div class="ht">PyTorch AI 美颜程序</div>
       <div class="hd">调用摄像头拍照，双边滤波磨皮 + 大眼瘦脸，并接入 GFPGAN 真训练模型深度修复。</div>
       <div class="hwcard-meta"><span>2 种模式</span><span>86M 参数</span><span>可交互讲解</span></div>
@@ -1789,7 +1787,58 @@ print("预测 =", pred.flatten().tolist())   # -&gt; [0,1,1,0] 全对</pre></div
       </div>
     </div>
 
-    <h2><span class="num">3</span>核心代码</h2>
+    <h2><span class="num">★</span>亲手调参：拖动滑块，实时看美颜怎么变</h2>
+<p class="xlead">下面这个实验台把两种模式的超参数都交给你。左边是原图，右边是结果，中间那条竖线可以左右拖动做对比。点「恢复默认」回到程序里的默认值。</p>
+
+<div class="lab2" id="tuneLab">
+  <div class="lab2-tabs">
+    <button class="tabbtn on" data-mode="light">轻量模式 · 可微滤波</button>
+    <button class="tabbtn" data-mode="ai">AI 模式 · GFPGAN</button>
+  </div>
+
+  <div class="lab2-body">
+    <div class="lab2-stage">
+      <div class="lab2-view" id="tuneView">
+        <canvas id="tuneOut" width="560" height="560"></canvas>
+        <canvas id="tuneOrig" width="560" height="560"></canvas>
+        <div class="lab2-split"><span></span></div>
+        <div class="lab2-tag l">原图</div>
+        <div class="lab2-tag r" id="tuneTagR">轻量模式</div>
+      </div>
+      <div class="lab2-bar"><i id="tuneProg"></i></div>
+      <div class="lab2-hint">拖动中间竖线对比 · 按住「看原图」临时还原</div>
+    </div>
+
+    <div class="lab2-panel">
+      <div class="lab2-pane on" id="paneLight">
+        <div class="lab2-note">这一模式<b>没有训练参数</b>，所有权重都是高斯公式当场算出来的常数。所以下面每一个滑块改的都是「公式里的系数」——改完全部实时重算。</div>
+        <div class="lab2-row" data-k="strength"><label>磨皮强度<small>strength</small></label><input type="range" min="0" max="1" step="0.01" value="0.72"><span class="val"></span></div>
+        <div class="lab2-row" data-k="sigmaColor"><label>颜色阈值<small>sigma_color</small></label><input type="range" min="0.02" max="0.16" step="0.005" value="0.075"><span class="val"></span></div>
+        <div class="lab2-row" data-k="kernel"><label>滤波核大小<small>kernel_size</small></label><input type="range" min="5" max="13" step="2" value="9"><span class="val"></span></div>
+        <div class="lab2-row" data-k="detail"><label>纹理保留<small>detail mix</small></label><input type="range" min="0" max="1" step="0.01" value="0.55"><span class="val"></span></div>
+        <div class="lab2-row" data-k="gamma"><label>提亮 gamma<small>gamma</small></label><input type="range" min="0.88" max="1.06" step="0.005" value="0.99"><span class="val"></span></div>
+        <div class="lab2-row" data-k="eye"><label>大眼<small>eye</small></label><input type="range" min="0" max="0.5" step="0.01" value="0.18"><span class="val"></span></div>
+        <div class="lab2-row" data-k="slim"><label>瘦脸<small>slim</small></label><input type="range" min="0" max="0.3" step="0.01" value="0.08"><span class="val"></span></div>
+        <div class="lab2-row" data-k="brighten"><label>亮眼<small>brighten</small></label><input type="range" min="0" max="0.4" step="0.01" value="0.10"><span class="val"></span></div>
+      </div>
+
+      <div class="lab2-pane" id="paneAi">
+        <div class="lab2-note"><b>α 是模型内部的旋钮</b>：GFPGAN 的 U-Net 会算出「SFT 调制量」（scale / shift）送进 StyleGAN2 解码器，我把这个调制量乘以 α 再送进去。α=1 是官方默认；α 越小，解码器越少依赖 U-Net 的条件信息，五官越接近原图；α 越大，生成感越强、皮肤越干净。α=0 会直接崩掉，所以下限取 0.4。</div>
+        <div class="lab2-row" data-k="alpha"><label>SFT 调制强度<small>alpha</small></label><input type="range" min="0.4" max="1.4" step="0.05" value="1.0"><span class="val"></span></div>
+        <div class="lab2-row" data-k="blend"><label>与原图融合<small>post blend</small></label><input type="range" min="0" max="1" step="0.01" value="1.0"><span class="val"></span></div>
+        <div class="lab2-note" style="margin-top:16px">说明：GFPGAN 有 8600 万参数、权重 332MB，浏览器里跑不起来。所以这一栏用的是我在本机用 6 档 α 实际跑出来的结果，滑块在相邻两档之间做过渡；「与原图融合」是后处理，在你的浏览器里实时算。</div>
+      </div>
+
+      <div class="lab2-actions">
+        <button class="lab2-btn" id="tuneReset">恢复默认</button>
+        <button class="lab2-btn ghost" id="tunePeek">按住看原图</button>
+      </div>
+      <div class="lab2-read" id="tuneRead">加载中…</div>
+    </div>
+  </div>
+</div>
+
+<h2><span class="num">3</span>核心代码</h2>
     <h3>双边滤波（轻量模式的核心）</h3>
     <p>关键思想：普通卷积核是固定的，而双边滤波的权重<b>由图像内容动态决定</b>——这就是它能保边的原因。</p>
     <pre><span class="c"># 摊开每个像素 k×k 的邻域</span>
@@ -1825,7 +1874,8 @@ warped = F.<span class="k">grid_sample</span>(x, grid, mode=<span class="s">'bil
 net.load_state_dict(ckpt[<span class="s">'params_ema'</span>], strict=<span class="k">True</span>)  <span class="c"># 8600万训练参数</span>
 x = (rgb/<span class="n">255</span> - <span class="n">0.5</span>) / <span class="n">0.5</span>              <span class="c"># 归一化到[-1,1]</span>
 with torch.<span class="k">no_grad</span>():
-    out = net(x, return_rgb=<span class="k">False</span>, weight=<span class="n">0.5</span>)[<span class="n">0</span>]</pre>
+    out = net(x, return_rgb=<span class="k">False</span>)[<span class="n">0</span>]   <span class="c"># 只做前向，不改权重</span></pre>
+    <p style="font-size:13.5px;color:#9a9aa8">补充一点：官方 <code>gfpganv1_clean_arch.py</code> 的 <code>forward</code> 用 <code>**kwargs</code> 把 <code>weight</code> 吞掉了，所以这个参数其实不起作用。上面实验台里的 <b>α</b> 是我另外实现的——把 U-Net 算出的 SFT 调制量（scale / shift）乘以 α 再送进解码器。</p>
 
     <h2><span class="num">4</span>美颜背后的逻辑（可交互讲解）</h2>
     <p class="xlead">这一节回答三个问题：这算神经网络吗？如果是，它怎么训练出来的？训练好之后又是怎么一步步把照片变美的？点击下面的标签和步骤自己探索。</p>
@@ -2202,6 +2252,60 @@ document.querySelectorAll('.fwd-controls button').forEach(function(b){
 renderGrid(0);
 renderFwd(0,1);
 </script>
+
+<style id="hw3-lab2">
+/* ===== hw3 调参实验台 ===== */
+.lab2{margin-top:18px;border:1px solid var(--f1-line);background:var(--f1-surface);border-left:3px solid var(--f1-red)}
+.lab2-tabs{display:flex;gap:0;border-bottom:1px solid var(--f1-line)}
+.lab2-tabs .tabbtn{flex:1;border:none;border-right:1px solid var(--f1-line);border-radius:0;padding:13px 16px;
+  background:transparent;color:var(--f1-muted);font:800 13.5px var(--font-sans);cursor:pointer;transition:var(--t-fast);
+  clip-path:none;letter-spacing:.04em}
+.lab2-tabs .tabbtn:hover{background:rgba(255,255,255,.05);color:#fff}
+.lab2-tabs .tabbtn.on{background:var(--f1-red);color:#fff}
+.lab2-body{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0}
+@media(max-width:920px){.lab2-body{grid-template-columns:1fr}}
+.lab2-stage{padding:18px;border-right:1px solid var(--f1-line)}
+@media(max-width:920px){.lab2-stage{border-right:none;border-bottom:1px solid var(--f1-line)}}
+.lab2-view{position:relative;width:100%;aspect-ratio:1/1;background:#000;overflow:hidden;cursor:ew-resize;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.lab2-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab2-view #tuneOrig{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.lab2-split{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:var(--f1-red);
+  transform:translateX(-1px);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.8)}
+.lab2-split span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;
+  background:var(--f1-red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900}
+.lab2-split span::before{content:"◂▸"}
+.lab2-tag{position:absolute;top:10px;font:800 10.5px var(--font-mono);letter-spacing:.14em;padding:4px 9px;
+  background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.lab2-tag.l{left:10px}
+.lab2-tag.r{right:10px;background:var(--f1-red);border-color:transparent}
+.lab2-bar{height:3px;background:rgba(255,255,255,.06);margin-top:12px;overflow:hidden}
+.lab2-bar i{display:block;height:100%;width:0;background:var(--f1-red);transition:width .12s linear}
+.lab2-hint{font:600 11px var(--font-mono);color:var(--f1-dim);margin-top:9px;letter-spacing:.04em;text-align:center}
+.lab2-panel{padding:18px;display:flex;flex-direction:column;min-width:0}
+.lab2-pane{display:none}
+.lab2-pane.on{display:block}
+.lab2-note{font-size:12.5px;color:var(--f1-muted);line-height:1.75;margin:0 0 14px;padding:10px 12px;
+  background:var(--f1-surface2);border-left:2px solid var(--f1-line2)}
+.lab2-note b{color:#fff}
+.lab2-row{display:grid;grid-template-columns:98px minmax(0,1fr) 62px;align-items:center;gap:10px;margin:9px 0}
+.lab2-row label{font:700 12.5px var(--font-sans);color:var(--f1-body);line-height:1.3}
+.lab2-row label small{display:block;font:600 9.5px var(--font-mono);color:var(--f1-dim);letter-spacing:.04em;margin-top:2px}
+.lab2-row input[type=range]{width:100%;accent-color:var(--f1-red);cursor:pointer;margin:0}
+.lab2-row .val{font:800 12px var(--font-mono);color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.lab2-row.changed .val{color:var(--f1-red)}
+.lab2-row.changed label{color:#fff}
+.lab2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--f1-line)}
+.lab2-btn{border:1px solid var(--f1-line2);background:var(--f1-surface3);color:#fff;font:800 12px var(--font-sans);
+  padding:9px 16px;cursor:pointer;letter-spacing:.06em;transition:var(--t-fast);font-family:inherit}
+.lab2-btn:hover{background:var(--f1-red);border-color:var(--f1-red)}
+.lab2-btn.ghost{background:transparent;color:var(--f1-muted)}
+.lab2-btn.ghost:hover{background:var(--f1-surface3);color:#fff;border-color:var(--f1-line2)}
+.lab2-read{margin-top:14px;font:600 11.5px/1.9 var(--font-mono);color:var(--f1-dim);
+  background:#0b0b0e;border:1px solid var(--f1-line);padding:10px 12px;white-space:pre-wrap;word-break:break-all}
+.lab2-read b{color:#fff}
+
+</style>
 
 <style id="f1-theme">
 /* ============================================================
@@ -2739,6 +2843,10 @@ footer{text-align:center;color:var(--f1-dim);font-size:12.5px;padding:44px 20px 
   .intro-chapters{margin-top:18px}
   .intro-btn{margin-top:22px}
 }
+@media(max-width:860px){
+  .intro-slash{right:-14%;opacity:.32}
+  .intro-slash::before,.intro-slash::after{display:none}
+}
 /* ---------- 响应式 ---------- */
 @media(max-width:760px){
   #menu{padding:90px 18px 60px}
@@ -2779,7 +2887,7 @@ footer{text-align:center;color:var(--f1-dim);font-size:12.5px;padding:44px 20px 
   }, { passive: true });
   onScroll();
 
-  /* ---------- 2. 发车灯序列 ---------- */
+  /* ---------- 2. 指示灯序列 ---------- */
   var lights = $$('#lights .lt');
   if (lights.length){
     lights.forEach(function(l, i){
@@ -2907,6 +3015,383 @@ footer{text-align:center;color:var(--f1-dim);font-size:12.5px;padding:44px 20px 
   /* ---------- 7. 标题下划线动效（h2 hover） ---------- */
   $$('.hw2wrap h2,.hw3wrap h2').forEach(function(h){
     h.addEventListener('mouseenter', function(){ h.classList.add('f1-h2'); });
+  });
+})();
+
+</script>
+
+<script id="hw3-lab2-js">
+/* ===== hw3 调参实验台：轻量模式实时计算 + AI 模式预渲染过渡 ===== */
+(function(){
+  var W=560,H=560,N=W*H;
+  var META={bbox:[181.0,140.3,197.9,280.0],
+    lm:{eye_r:[223.4,250.2],eye_l:[319.0,255.7],nose:[262.5,316.3],
+        mouth_r:[226.4,355.0],mouth_l:[305.1,359.6]}};
+  var DEF={strength:0.72,sigmaColor:0.075,kernel:9,detail:0.55,gamma:0.99,
+           eye:0.18,slim:0.08,brighten:0.10,alpha:1.0,blend:1.0};
+  var AI_ALPHAS=[0.4,0.6,0.8,1.0,1.2,1.4];
+  var P={},k;
+  for(k in DEF) P[k]=DEF[k];
+  var mode='light', orig=null, mask=null, aiData=[], busy=false, dirty=false;
+
+  var lab=document.getElementById('tuneLab');
+  if(!lab) return;
+  var cvOut=document.getElementById('tuneOut'), cvOrig=document.getElementById('tuneOrig');
+  var ctxOut=cvOut.getContext('2d'), ctxOrig=cvOrig.getContext('2d');
+  var view=document.getElementById('tuneView');
+  var bar=document.getElementById('tuneProg');
+  var read=document.getElementById('tuneRead');
+  var tmpCv=document.createElement('canvas'); tmpCv.width=W; tmpCv.height=H;
+  var tmpCtx=tmpCv.getContext('2d');
+
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function loadImg(src){
+    return new Promise(function(res,rej){
+      var im=new Image();
+      im.onload=function(){res(im);};
+      im.onerror=function(){rej(new Error(src));};
+      im.src=src;
+    });
+  }
+  function toFloat(im){
+    tmpCtx.clearRect(0,0,W,H);
+    tmpCtx.drawImage(im,0,0,W,H);
+    var d=tmpCtx.getImageData(0,0,W,H).data;
+    var f=new Float32Array(N*3);
+    for(var i=0,j=0;i<d.length;i+=4,j+=3){f[j]=d[i]/255;f[j+1]=d[i+1]/255;f[j+2]=d[i+2]/255;}
+    return f;
+  }
+  function put(ctx,f){
+    var id=tmpCtx.createImageData(W,H), d=id.data;
+    for(var i=0,j=0;i<d.length;i+=4,j+=3){
+      d[i]=f[j]*255; d[i+1]=f[j+1]*255; d[i+2]=f[j+2]*255; d[i+3]=255;
+    }
+    ctx.putImageData(id,0,0);
+  }
+
+  /* ---------- 脸部软掩码：矩形 + 高斯羽化（3 次盒式模糊近似） ---------- */
+  function boxBlur(src,dst,w,h,r,horiz){
+    var iarr=1/(2*r+1), i, x, y, sum, idx;
+    if(horiz){
+      for(y=0;y<h;y++){
+        sum=0;
+        for(i=-r;i<=r;i++) sum+=src[y*w+clamp(i,0,w-1)];
+        for(x=0;x<w;x++){
+          dst[y*w+x]=sum*iarr;
+          sum+=src[y*w+clamp(x+r+1,0,w-1)]-src[y*w+clamp(x-r,0,w-1)];
+        }
+      }
+    }else{
+      for(x=0;x<w;x++){
+        sum=0;
+        for(i=-r;i<=r;i++) sum+=src[clamp(i,0,h-1)*w+x];
+        for(y=0;y<h;y++){
+          dst[y*w+x]=sum*iarr;
+          sum+=src[clamp(y+r+1,0,h-1)*w+x]-src[clamp(y-r,0,h-1)*w+x];
+        }
+      }
+    }
+  }
+  function gaussApprox(src,sigma){
+    var wIdeal=Math.sqrt((12*sigma*sigma/3)+1);
+    var wl=Math.floor(wIdeal); if(wl%2===0) wl--;
+    var wu=wl+2;
+    var m=Math.round((12*sigma*sigma-3*wl*wl-12*wl-9)/(-4*wl-4));
+    var a=new Float32Array(N), b=new Float32Array(N), cur=src, i;
+    for(i=0;i<3;i++){
+      var r=Math.max(1,Math.round(((i<m?wl:wu)-1)/2));
+      boxBlur(cur,a,W,H,r,true);
+      boxBlur(a,b,W,H,r,false);
+      cur=b; b=(cur===a)?new Float32Array(N):a;
+    }
+    return cur;
+  }
+  function buildMask(){
+    var bx=META.bbox[0],by=META.bbox[1],bw=META.bbox[2],bh=META.bbox[3];
+    var pad=0.10*Math.max(bw,bh);
+    var x0=Math.max(0,Math.floor(bx-pad)), y0=Math.max(0,Math.floor(by-pad));
+    var x1=Math.min(W,Math.ceil(bx+bw+pad)), y1=Math.min(H,Math.ceil(by+bh+pad));
+    var m=new Float32Array(N);
+    for(var y=y0;y<y1;y++) for(var x=x0;x<x1;x++) m[y*W+x]=1;
+    return gaussApprox(m,Math.max(15,Math.min(bw,bh)*0.20));
+  }
+
+  /* ---------- 双边滤波（半分辨率计算，再双线性放大） ---------- */
+  function downsample2(src){
+    var w2=W>>1,h2=H>>1,out=new Float32Array(w2*h2*3);
+    for(var y=0;y<h2;y++)for(var x=0;x<w2;x++){
+      var o=(y*w2+x)*3;
+      for(var c=0;c<3;c++){
+        var i00=((y*2)*W+(x*2))*3+c, i01=((y*2)*W+(x*2+1))*3+c;
+        var i10=((y*2+1)*W+(x*2))*3+c, i11=((y*2+1)*W+(x*2+1))*3+c;
+        out[o+c]=(src[i00]+src[i01]+src[i10]+src[i11])*0.25;
+      }
+    }
+    return out;
+  }
+  function upsample(src,w2,h2){
+    var out=new Float32Array(N*3);
+    for(var y=0;y<H;y++){
+      var fy=(y+0.5)/2-0.5, y0=Math.floor(fy), ty=fy-y0;
+      var ya=clamp(y0,0,h2-1), yb=clamp(y0+1,0,h2-1);
+      for(var x=0;x<W;x++){
+        var fx=(x+0.5)/2-0.5, x0=Math.floor(fx), tx=fx-x0;
+        var xa=clamp(x0,0,w2-1), xb=clamp(x0+1,0,w2-1);
+        var i00=(ya*w2+xa)*3,i01=(ya*w2+xb)*3,i10=(yb*w2+xa)*3,i11=(yb*w2+xb)*3;
+        var o=(y*W+x)*3;
+        for(var c=0;c<3;c++){
+          var t=src[i00+c]*(1-tx)+src[i01+c]*tx;
+          var b=src[i10+c]*(1-tx)+src[i11+c]*tx;
+          out[o+c]=t*(1-ty)+b*ty;
+        }
+      }
+    }
+    return out;
+  }
+  function bilateral(src,w,h,k,sigmaS,sigmaC){
+    var p=(k-1)>>1, sp=new Float32Array(k*k), dy, dx, i;
+    for(dy=-p;dy<=p;dy++)for(dx=-p;dx<=p;dx++)
+      sp[(dy+p)*k+(dx+p)]=Math.exp(-(dx*dx+dy*dy)/(2*sigmaS*sigmaS));
+    var LUTN=4096, LUT=new Float32Array(LUTN+1), inv=1/(2*sigmaC*sigmaC);
+    for(i=0;i<=LUTN;i++) LUT[i]=Math.exp(-(i/1365)*inv);
+    var out=new Float32Array(w*h*3);
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var ci=(y*w+x)*3, cr=src[ci], cg=src[ci+1], cb=src[ci+2];
+        var sw=0,sr=0,sg=0,sb=0;
+        for(dy=-p;dy<=p;dy++){
+          var yy=y+dy; if(yy<0)yy=0; else if(yy>=h)yy=h-1;
+          for(dx=-p;dx<=p;dx++){
+            var xx=x+dx; if(xx<0)xx=0; else if(xx>=w)xx=w-1;
+            var j=(yy*w+xx)*3;
+            var dr=src[j]-cr, dg=src[j+1]-cg, db=src[j+2]-cb;
+            var li=(dr*dr+dg*dg+db*db)*1365; if(li>LUTN)li=LUTN;
+            var wg=sp[(dy+p)*k+(dx+p)]*LUT[li|0];
+            sw+=wg; sr+=src[j]*wg; sg+=src[j+1]*wg; sb+=src[j+2]*wg;
+          }
+        }
+        var iw=1/(sw+1e-6);
+        out[ci]=sr*iw; out[ci+1]=sg*iw; out[ci+2]=sb*iw;
+      }
+    }
+    return out;
+  }
+  /* 3 抽头可分离高斯（sigma 0.9），用来提取高频纹理 */
+  var G3=(function(){var a=Math.exp(-1/(2*0.81)),s=a+1+a;return [a/s,1/s,a/s];})();
+  function blur3(src){
+    var tmp=new Float32Array(N*3), out=new Float32Array(N*3), x, y, c;
+    for(y=0;y<H;y++)for(x=0;x<W;x++){
+      var xm=x>0?x-1:1, xp=x<W-1?x+1:W-2;
+      var o=(y*W+x)*3, a=(y*W+xm)*3, b=(y*W+xp)*3;
+      for(c=0;c<3;c++) tmp[o+c]=src[a+c]*G3[0]+src[o+c]*G3[1]+src[b+c]*G3[2];
+    }
+    for(y=0;y<H;y++){
+      var ym=y>0?y-1:1, yp=y<H-1?y+1:H-2;
+      for(x=0;x<W;x++){
+        var o2=(y*W+x)*3, a2=(ym*W+x)*3, b2=(yp*W+x)*3;
+        for(c=0;c<3;c++) out[o2+c]=tmp[a2+c]*G3[0]+tmp[o2+c]*G3[1]+tmp[b2+c]*G3[2];
+      }
+    }
+    return out;
+  }
+  /* 五官形变：与 PyTorch 版同一套逆向采样网格 */
+  function warp(src){
+    var out=new Float32Array(N*3);
+    var er=META.lm.eye_r, el=META.lm.eye_l, nose=META.lm.nose;
+    var iod=Math.abs(el[0]-er[0]);
+    var fw=META.bbox[2], fh=META.bbox[3];
+    var rx=iod*0.42, ry=iod*0.42;
+    var eyeOn=P.eye>0, slimOn=P.slim>0;
+    var vy=Math.max(fh*0.22,1e-3), hx=Math.max(fw*0.42,1e-3);
+    for(var y=0;y<H;y++){
+      for(var x=0;x<W;x++){
+        var gx=x, gy=y, e, dx, dy, d;
+        if(eyeOn){
+          for(e=0;e<2;e++){
+            var ex=e?el[0]:er[0], ey=e?el[1]:er[1];
+            dx=(gx-ex)/rx; dy=(gy-ey)/ry; d=Math.sqrt(dx*dx+dy*dy);
+            if(d<1){
+              var sc=1+P.eye*0.5*(1+Math.cos(Math.PI*d));
+              gx=ex+(gx-ex)/sc; gy=ey+(gy-ey)/sc;
+            }
+          }
+        }
+        if(slimOn){
+          var vb=Math.exp(-Math.pow((gy-nose[1])/vy,2));
+          var hb=Math.exp(-Math.pow((gx-nose[0])/hx,2));
+          gx=nose[0]+(gx-nose[0])*(1+P.slim*vb*hb);
+        }
+        var x0=Math.floor(gx), y0=Math.floor(gy);
+        var tx=gx-x0, ty=gy-y0;
+        var xa=clamp(x0,0,W-1), xb=clamp(x0+1,0,W-1);
+        var ya=clamp(y0,0,H-1), yb=clamp(y0+1,0,H-1);
+        var i00=(ya*W+xa)*3,i01=(ya*W+xb)*3,i10=(yb*W+xa)*3,i11=(yb*W+xb)*3;
+        var o=(y*W+x)*3;
+        for(var c=0;c<3;c++){
+          var t=src[i00+c]*(1-tx)+src[i01+c]*tx;
+          var b=src[i10+c]*(1-tx)+src[i11+c]*tx;
+          out[o+c]=t*(1-ty)+b*ty;
+        }
+      }
+    }
+    return out;
+  }
+  function brighten(buf){
+    var er=META.lm.eye_r, el=META.lm.eye_l;
+    var r2=Math.abs(el[0]-er[0])*0.30, a=P.brighten;
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      var m=0, e, dx, dy, v;
+      for(e=0;e<2;e++){
+        var ex=e?el[0]:er[0], ey=e?el[1]:er[1];
+        dx=(x-ex)/r2; dy=(y-ey)/r2; v=1-Math.sqrt(dx*dx+dy*dy);
+        if(v<0)v=0; if(v>m)m=v;
+      }
+      if(m>0){
+        var o=(y*W+x)*3, w=a*m;
+        for(var c=0;c<3;c++) buf[o+c]=buf[o+c]+w*(1-buf[o+c]);
+      }
+    }
+  }
+
+  function renderLight(){
+    var kk=Math.round(P.kernel);
+    var w2=W>>1,h2=H>>1;
+    var sm=upsample(bilateral(downsample2(orig),w2,h2,kk,3.0,P.sigmaColor),w2,h2);
+    var bl=blur3(orig);
+    var out=new Float32Array(N*3);
+    var st=P.strength, dk=P.detail;
+    var GL=1024, lut=new Float32Array(GL+1), i;
+    for(i=0;i<=GL;i++) lut[i]=Math.pow(i/GL,P.gamma);
+    for(i=0;i<N;i++){
+      var m=mask[i]*st, o=i*3;
+      for(var c=0;c<3;c++){
+        var v=sm[o+c]+(orig[o+c]-bl[o+c])*dk;
+        if(v<0)v=0; else if(v>1)v=1;
+        v=lut[(v*GL)|0];
+        out[o+c]=orig[o+c]*(1-m)+v*m;
+      }
+    }
+    if(P.eye>0||P.slim>0) out=warp(out);
+    if(P.brighten>0) brighten(out);
+    return out;
+  }
+  function renderAi(){
+    var t=(P.alpha-0.4)/0.2; if(t<0)t=0; if(t>5)t=5;
+    var i0=Math.floor(t); if(i0>4)i0=4;
+    var f=t-i0, A=aiData[i0], B=aiData[i0+1], bl=P.blend;
+    var out=new Float32Array(N*3);
+    for(var i=0;i<N;i++){
+      var o=i*3;
+      for(var c=0;c<3;c++){
+        var v=A[o+c]*(1-f)+B[o+c]*f;
+        out[o+c]=orig[o+c]*(1-bl)+v*bl;
+      }
+    }
+    return out;
+  }
+  function render(){
+    if(!orig) return;
+    if(busy){dirty=true;return;}
+    busy=true; bar.style.width='35%';
+    window.setTimeout(function(){
+      var res=(mode==='light')?renderLight():renderAi();
+      put(ctxOut,res);
+      bar.style.width='100%';
+      window.setTimeout(function(){bar.style.width='0';},160);
+      busy=false;
+      if(dirty){dirty=false;render();}
+    },20);
+  }
+
+  /* ---------- 读数与控件 ---------- */
+  function fmt(k,v){
+    if(k==='kernel') return String(Math.round(v));
+    if(k==='sigmaColor'||k==='gamma') return v.toFixed(3);
+    return v.toFixed(2);
+  }
+  function updateRead(){
+    var L=[];
+    if(mode==='light'){
+      L.push('<b>当前：轻量模式（浏览器实时计算）</b>');
+      L.push('bilateral_filter(x, kernel_size='+Math.round(P.kernel)+', sigma_spatial=3.0, sigma_color='+P.sigmaColor.toFixed(3)+')');
+      L.push('out = smooth + detail × '+P.detail.toFixed(2));
+      L.push('out = out ** '+P.gamma.toFixed(3));
+      L.push('strength='+P.strength.toFixed(2)+'  eye='+P.eye.toFixed(2)+'  slim='+P.slim.toFixed(2)+'  brighten='+P.brighten.toFixed(2));
+    }else{
+      L.push('<b>当前：AI 模式（6 档预渲染 + 实时融合）</b>');
+      L.push('conditions × α,  α = '+P.alpha.toFixed(2));
+      L.push('out = 原图 × '+(1-P.blend).toFixed(2)+' + GFPGAN × '+P.blend.toFixed(2));
+    }
+    read.innerHTML=L.join('\n');
+  }
+  var rows=lab.querySelectorAll('.lab2-row');
+  Array.prototype.forEach.call(rows,function(row){
+    var key=row.dataset.k, inp=row.querySelector('input'), val=row.querySelector('.val');
+    function sync(){
+      P[key]=parseFloat(inp.value);
+      val.textContent=fmt(key,P[key]);
+      row.classList.toggle('changed',Math.abs(P[key]-DEF[key])>1e-9);
+    }
+    inp.addEventListener('input',function(){sync();updateRead();render();});
+    sync();
+  });
+  var tabBtns=lab.querySelectorAll('.lab2-tabs .tabbtn');
+  Array.prototype.forEach.call(tabBtns,function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(tabBtns,function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      mode=b.dataset.mode;
+      document.getElementById('paneLight').classList.toggle('on',mode==='light');
+      document.getElementById('paneAi').classList.toggle('on',mode==='ai');
+      document.getElementById('tuneTagR').textContent=(mode==='light')?'轻量模式':'AI 模式';
+      updateRead(); render();
+    });
+  });
+  document.getElementById('tuneReset').addEventListener('click',function(){
+    for(var kk in DEF) P[kk]=DEF[kk];
+    Array.prototype.forEach.call(rows,function(row){
+      var key=row.dataset.k;
+      row.querySelector('input').value=DEF[key];
+      row.querySelector('.val').textContent=fmt(key,DEF[key]);
+      row.classList.remove('changed');
+    });
+    updateRead(); render();
+  });
+
+  /* ---------- 分割线拖动 / 看原图 ---------- */
+  var cur=50, drag=false;
+  function setSplit(v){view.style.setProperty('--split',v+'%');}
+  function setFromEvent(e){
+    var r=view.getBoundingClientRect();
+    var p=((e.clientX-r.left)/r.width)*100;
+    cur=clamp(p,0,100); setSplit(cur);
+  }
+  view.addEventListener('pointerdown',function(e){
+    drag=true; if(view.setPointerCapture) view.setPointerCapture(e.pointerId); setFromEvent(e);
+  });
+  view.addEventListener('pointermove',function(e){if(drag)setFromEvent(e);});
+  view.addEventListener('pointerup',function(){drag=false;});
+  view.addEventListener('pointercancel',function(){drag=false;});
+  view.addEventListener('dblclick',function(){cur=50;setSplit(50);});
+  var peek=document.getElementById('tunePeek');
+  function peekOn(){setSplit(100);}
+  function peekOff(){setSplit(cur);}
+  peek.addEventListener('pointerdown',peekOn);
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){peek.addEventListener(ev,peekOff);});
+
+  /* ---------- 启动 ---------- */
+  var srcs=['assets/hw3_face_orig.jpg'].concat(AI_ALPHAS.map(function(a){
+    return 'assets/hw3_ai_a'+('00'+Math.round(a*100)).slice(-3)+'.jpg';
+  }));
+  Promise.all(srcs.map(loadImg)).then(function(ims){
+    orig=toFloat(ims[0]);
+    put(ctxOrig,orig);
+    mask=buildMask();
+    aiData=ims.slice(1).map(toFloat);
+    setSplit(50);
+    updateRead(); render();
+  }).catch(function(e){
+    read.textContent='素材加载失败（'+e.message+'）。请确认 assets/ 目录与 index.html 在同一位置。';
   });
 })();
 
