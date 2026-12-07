@@ -3538,8 +3538,7 @@ footer{text-align:center;color:var(--f1-dim);font-size:12.5px;padding:44px 20px 
       L.push('conditions × α,  α = '+P.alpha.toFixed(2));
       L.push('out = 原图 × '+(1-P.blend).toFixed(2)+' + GFPGAN × '+P.blend.toFixed(2));
     }
-    read.innerHTML=L.join('
-');
+    read.innerHTML=L.join('\n');
   }
   var rows=lab.querySelectorAll('.lab2-row');
   Array.prototype.forEach.call(rows,function(row){
